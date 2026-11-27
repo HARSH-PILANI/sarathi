@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sārathi — HSS F334 Gita Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm study companion, like a well-kept notebook passed down a batch
+   IDEA: the student's journey to Kurukshetra (the exam) with Krishna as charioteer; the textbook's contents page as the map
+   PICTURE: a road of eight day-stops from 28 Nov to 5 Dec, today lit in ochre, beside a large day count
+   COLOUR and TYPE: beige paper, cocoa ink, ochre highlight, dusty rose for "you are here"; Marcellus titles, Mulish text
+   LAYOUT: centred masthead; journey band; contents list + start-here column; quiet single-column study pages */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2ead9,#1f1a16);--paper:light-dark(#fbf7ef,#2a231e);--ink:light-dark(#3a2f28,#efe6da);--mute:light-dark(#7b6d61,#b9a998);
+--line:light-dark(#e0d4c1,#3f352d);--cocoa:light-dark(#5e4b40,#d9c4ad);--ochre:#d9ab3f;--ochre2:light-dark(#94690f,#e9c466);--butter:light-dark(#f5e7bd,#41371f);
+--rose:light-dark(#c98f7e,#d9a595);--rosebg:light-dark(#f2ddd5,#46302a);--sage:light-dark(#5f7457,#a9bb9f);--sagebg:light-dark(#e3eadb,#2f3a2b);--bad:light-dark(#a5544a,#e39a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:21px}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.page{display:none}.page.on{display:block}
+.lede{color:var(--mute);max-width:44em;margin:0 0 22px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px;padding:8px max(3vw,10px);overflow-x:auto;scrollbar-width:none}
+nav .brand{flex:none;font-family:Marcellus;font-size:23px;margin-right:auto;padding-right:14px;white-space:nowrap;text-decoration:none;color:var(--cocoa)}
+nav a.t{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+nav a.t:hover{color:var(--ink)}nav a.t[aria-current=page]{background:var(--ink);color:var(--bg)}
+
+/* buttons, inputs */
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 18px;min-height:44px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ochre)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+input[type=search],select{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:44px}
+input[type=search]{flex:1 1 280px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 22px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 18px;min-height:40px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--butter);color:var(--ink)}
+
+/* home: masthead */
+.mast{text-align:center;padding:clamp(36px,6vw,72px) max(5vw,16px) 8px}
+.kicker{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 14px}
+.mast h1{font-size:clamp(56px,10vw,112px);color:var(--cocoa);margin:0;letter-spacing:.01em}
+.byline{margin:10px auto 0;font-size:clamp(18px,2.4vw,23px);font-weight:600}
+.byline b{color:var(--ochre2);font-weight:800}
+.byline span{display:block;font-size:16px;font-weight:500;color:var(--mute);margin-top:2px}
+.orn{display:flex;align-items:center;gap:14px;max-width:420px;margin:22px auto 0;color:var(--ochre)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.mast .intro{max-width:36em;margin:18px auto 0;font-size:18px;color:var(--mute)}
+
+/* home: journey */
+.journey{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.days b{display:block;font-family:Marcellus;font-size:clamp(72px,10vw,120px);line-height:.9;color:var(--ochre2);font-variant-numeric:tabular-nums}
+.days span{display:block;font-weight:700;margin-top:8px}
+.days small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.road{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.road::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
+.stop{position:relative;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px;border-radius:12px}
+.stop .dot{width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative;z-index:1}
+.stop .d{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.stop .f{font-size:13.5px;line-height:1.35}
+.stop.past .dot{background:var(--sagebg);border-color:var(--sage);color:var(--sage)}
+.stop.now .dot{background:var(--ochre);border-color:var(--ochre);color:#2e231d;box-shadow:0 0 0 6px color-mix(in srgb,var(--ochre) 30%,transparent)}
+.stop.now .d{color:var(--ochre2)}
+.stop.exam .dot{background:var(--rose);border-color:var(--rose);color:#2e231d}
+.stop:hover .f{text-decoration:underline}
+.here{font-size:11.5px;font-weight:800;color:var(--ochre2);white-space:nowrap}
+
+/* home: contents + side */
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,56px)}
+.toc{list-style:none;margin:0;padding:0}
+.toc button{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px}
+.toc button:hover{background:var(--paper)}
+.toc .cn{font-family:Marcellus;font-size:22px;color:var(--ochre2)}
+.toc .ct{font-weight:700}
+.toc .cs{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.toc .cv{font-size:13px;color:var(--mute);white-space:nowrap}
+.side h3{margin-top:0}
+.go{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.go:hover{border-color:var(--ochre)}
+.go b{display:block;font-size:17px}.go span{font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 24px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-family:Marcellus;font-size:28px;color:var(--ochre2);line-height:1.1}
+.stat span{font-size:12.5px;color:var(--mute)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(32px,5vw,56px)}
+.five div{padding:18px 16px;border-right:1px solid var(--line)}.five div:last-child{border-right:0}
+.five b{font-family:Marcellus;font-size:22px;font-weight:400;display:block;color:var(--cocoa)}
+.five span{font-size:14px;color:var(--mute)}
+
+/* lectures */
+.lec{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.lec .n{font-family:Marcellus;font-size:26px;color:var(--ochre2);line-height:1.1}
+.lec h3{margin:0 0 6px}
+.lec p{margin:6px 0 0;color:var(--mute)}
+.lec.mid{background:var(--butter);border-radius:14px;padding:14px 16px;border:0;margin:8px 0}
+.lec.isdone h3{color:var(--mute)}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.vref{font:inherit;font-size:14px;font-weight:700;background:var(--butter);border:0;border-radius:8px;padding:2px 9px;color:var(--ink);white-space:nowrap;min-height:28px}
+.vref:hover{background:var(--ochre);color:#2e231d}
+p .vref,li .vref,.expl .vref{font-size:inherit;padding:0 6px}
+.ldone{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap;min-height:44px}
+.ldone input{width:20px;height:20px;accent-color:#b88a2a}
+
+/* verses */
+.chhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.chhead b{font-family:Marcellus;font-weight:400;font-size:28px;color:var(--ochre2)}
+.chhead span{font-family:Marcellus;font-size:20px}
+.verse{padding:18px 0;border-bottom:1px solid var(--line)}
+.vtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.vno{font-family:Marcellus;font-size:22px;color:var(--cocoa);white-space:nowrap}
+.tag{font-size:12.5px;font-weight:700;color:var(--mute);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag.pp{background:var(--rosebg);border-color:transparent;color:var(--ink)}
+.star{margin-left:auto;background:none;border:1px solid transparent;border-radius:10px;font-size:20px;line-height:1;color:var(--ochre2);min-width:44px;min-height:40px}
+.star:hover{border-color:var(--line)}
+.verse p{margin:0;max-width:62em}
+.verse mark{background:color-mix(in srgb,var(--ochre) 45%,transparent);color:inherit;border-radius:3px}
+.expl{border-left:3px solid var(--ochre);padding:8px 14px;margin:10px 0 0;background:var(--paper);border-radius:0 10px 10px 0;font-size:15px;max-width:62em}
+.flash{min-height:240px;display:grid;place-items:center;text-align:center;padding:28px;border-radius:20px;background:var(--paper);border:1px solid var(--line);cursor:pointer;width:100%}
+.flash .big{font-family:Marcellus;font-size:clamp(40px,6vw,60px);color:var(--ochre2)}
+.flash .ans{font-size:18px;max-width:40em}
+
+/* concepts */
+.notes details{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 20px}
+.notes summary{cursor:pointer;padding:16px 0;font-family:Marcellus;font-size:21px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary::after{content:"+";color:var(--ochre2);font-family:Mulish;font-size:24px;line-height:1}
+.notes details[open] summary::after{content:"–"}
+.notes ul{margin:0 0 18px;padding-left:20px;max-width:62em}.notes li{margin:7px 0}
+
+/* practice */
+.qbox{max-width:760px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);min-height:48px}
+.opt:hover{border-color:var(--ochre)}
+.opt.ok{border-color:var(--sage);background:var(--sagebg)}.opt.no{border-color:var(--bad);background:var(--rosebg)}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ochre);transition:width .3s}
+.qq{font-family:Mulish;font-weight:700;font-size:20px;line-height:1.4;margin:14px 0 8px}
+.sa{border-bottom:1px solid var(--line);padding:18px 0}
+.sa .src{font-size:13px;color:var(--mute);margin-bottom:4px}
+.sa .q{font-weight:700;max-width:62em}
+.sa .model{display:none}.sa.open .model{display:block}
+.sa .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sa .row .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.sa.got .src::after{content:" · got it";color:var(--sage);font-weight:700}
+
+/* cram */
+.cram{columns:2 340px;column-gap:20px}
+.cram .box{break-inside:avoid;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 18px}
+.cram ol,.cram ul{padding-left:20px;margin:6px 0}
+.cram p{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--butter)}
+.scroll{overflow-x:auto}
+
+footer{padding:32px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+footer .credit{font-size:16px;color:var(--ink);margin:0 0 6px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:8;padding:16px}.modal.on{display:grid}
+.modal .box{max-width:560px;width:100%;background:var(--paper);border-radius:18px;padding:22px 24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.side{order:-1}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five div{border-bottom:1px solid var(--line)}.five div:nth-child(2n){border-right:0}.five div:last-child{grid-column:1/-1;border-bottom:0}}
+@media(max-width:760px){
+ .journey{grid-template-columns:minmax(0,1fr)}
+ .days{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.days b{font-size:72px}
+ .road{grid-template-columns:minmax(0,1fr);gap:0}
+ .road::before{left:21px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 10px,transparent 10px 16px)}
+ .stop{display:grid;grid-template-columns:44px minmax(0,1fr);text-align:left;align-items:center;column-gap:14px;row-gap:0;padding:6px 0}
+ .stop .dot{grid-row:1/4}.stop .d,.stop .f,.stop .here{grid-column:2}
+ .lec{grid-template-columns:48px minmax(0,1fr)}.lec .ldone{grid-column:2}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700}.stack td:empty{display:none}.stats b{font-size:24px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a class="brand" href="#home">Sārathi</a>
+<a class="t" href="#home">Home</a><a class="t" href="#lectures">Lectures</a><a class="t" href="#verses">Verses</a><a class="t" href="#notes">Concepts</a><a class="t" href="#practice">Practice</a><a class="t" href="#cram">Cram sheet</a>
+</div></nav>
+
+<main>
+<section id="home" class="page">
+ <header class="mast">
+  <p class="kicker">HSS F334 · Shrimad Bhagavad Gita · BITS Pilani · 2026-27 Sem 1</p>
+  <h1>Sārathi</h1>
+  <p class="byline">Made by <b>Harsh Garg</b><span>currently enrolled in HSS F334 · made with the class notes</span></p>
+  <div class="orn" aria-hidden="true">✦</div>
+  <p class="intro">A charioteer for the last week: every verse in the study companion with its meaning, every concept from class, and practice from past papers.</p>
+ </header>
+ <div class="band"><div class="wrap">
+  <div class="journey" aria-label="Study plan up to the comprehensive">
+   <div class="days" id="days"></div>
+   <div class="road" id="road"></div>
+  </div>
+  <div class="split">
+   <div>
+    <h2>Contents</h2>
+    <p class="mute" style="margin-top:-4px">The 18 chapters, as in your textbook. Open one to see its verses.</p>
+    <ol class="toc" id="toc"></ol>
+   </div>
+   <aside class="side">
+    <h3>Your progress</h3>
+    <div class="stats" id="stats"></div>
+    <h3>Start here</h3>
+    <a class="go" href="#practice" data-tab="quiz"><b>Take a quick quiz</b><span>107 multiple-choice questions, by topic</span></a>
+    <a class="go" href="#practice" data-tab="papers"><b>Answer past-paper questions</b><span>73 questions with model answers</span></a>
+    <a class="go" href="#verses" data-flash="1"><b>Flip verse flashcards</b><span>Number → meaning, or meaning → number</span></a>
+    <a class="go" href="#cram"><b>Read the cram sheet</b><span>Lists, numbers and the modes table</span></a>
+   </aside>
+  </div>
+  <div class="five" id="five"></div>
+ </div></div>
+</section>
+
+<section id="lectures" class="page band"><div class="wrap">
+ <h2>Lecture by lecture</h2>
+ <p class="lede">The class study companion: each lecture’s topic and readings. Tap a verse number to read it, and tick lectures off as you revise.</p>
+ <div id="leclist"></div>
+</div></section>
+
+<section id="verses" class="page band"><div class="wrap">
+ <h2>Verse bank</h2>
+ <p class="lede">Every verse in the study companion, plus the ones past papers keep asking about. Meanings are short summaries in our own words; check the full translation in <i>Bhagavad Gita As It Is</i>.</p>
+ <div class="tools">
+  <input type="search" id="vq" placeholder="Search: 2.13, soul, yantra…" aria-label="Search verses">
+  <select id="vch" aria-label="Filter by chapter"></select>
+  <select id="vtp" aria-label="Filter by topic"></select>
+  <button class="btn" id="vflash">Flashcards</button>
+ </div>
+ <div id="flashwrap" hidden>
+  <button class="flash" id="flash" aria-live="polite"></button>
+  <div class="tools" style="margin-top:12px"><button class="btn" id="fprev">← Prev</button><button class="btn" id="fflip">Flip</button><button class="btn" id="fnext">Next →</button><button class="btn" id="fdir">Show meaning first</button><button class="btn" id="fshuf">Shuffle</button><span class="mute small" id="fpos"></span></div>
+ </div>
+ <p class="mute small" id="vcount"></p>
+ <div id="vlist"></div>
+</div></section>
+
+<section id="notes" class="page band notes"><div class="wrap">
+ <h2>Concepts &amp; topics</h2>
+ <p class="lede">Everything covered in class, in exam-sized points.</p>
+ <div class="tools"><button class="btn" id="openall">Open all</button><button class="btn" id="closeall">Close all</button></div>
+ <div id="notelist"></div>
+</div></section>
+
+<section id="practice" class="page band"><div class="wrap">
+ <h2>Practice</h2>
+ <div class="seg" role="group" aria-label="Practice type"><button data-pt="quiz" aria-pressed="true">Quick quiz</button><button data-pt="papers" aria-pressed="false">Past-paper questions</button></div>
+ <div id="pt-quiz" class="qbox">
+  <div id="qsetup">
+   <p class="lede">Multiple-choice questions on every topic, with the answer and the reason straight after each one.</p>
+   <div class="tools"><select id="qtopic" aria-label="Quiz topic"></select>
+   <select id="qlen" aria-label="Number of questions"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="40">40 questions</option><option value="999">All of them</option></select>
+   <button class="btn p" id="qstart">Start quiz</button></div>
+   <p class="small mute" id="qbest"></p>
+  </div>
+  <div id="qrun" hidden></div>
+ </div>
+ <div id="pt-papers" hidden>
+  <p class="lede">Short-answer questions from past mid-sems, quizzes and comprehensives. Answer in your head or on paper, then reveal the model answer and mark yourself.</p>
+  <div class="tools"><select id="ptopic" aria-label="Topic"></select><select id="pfilter" aria-label="Show"><option value="all">All questions</option><option value="todo">Not yet marked “Got it”</option></select><button class="btn" id="preset">Reset marks</button><span class="mute small" id="pstat"></span></div>
+  <div id="plist"></div>
+ </div>
+</div></section>
+
+<section id="cram" class="page band"><div class="wrap">
+ <h2>Cram sheet</h2>
+ <p class="lede">The lists, numbers and one-liners that come up again and again in past papers. Read it twice the night before.</p>
+ <div class="cram" id="cramlist"></div>
+</div></section>
+</main>
+
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmt"><div class="box"><h3 id="vmt"></h3><p id="vmb"></p><p class="small mute" id="vmx"></p><button class="btn p" id="vmc">Close</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap"><p class="credit"><b>Made by Harsh Garg</b> (currently enrolled in the course) · Made with the class notes, the study companion and past papers.</p>Sārathi is a study guide for HSS F334 (Shrimad Bhagavad Gita), BITS Pilani. Course book: <i>Bhagavad Gita As It Is</i>. Verse meanings are short summaries; check your textbook for exact wording. Not an official course document.</div></footer>
+
+<script>
+{
+const CH=["Observing the Armies on Kurukshetra","Contents of the Gita Summarized","Karma-yoga","Transcendental Knowledge","Karma-yoga: Action in Krishna Consciousness","Dhyana-yoga","Knowledge of the Absolute","Attaining the Supreme","The Most Confidential Knowledge","The Opulence of the Absolute","The Universal Form","Devotional Service","Nature, the Enjoyer and Consciousness","The Three Modes of Material Nature","The Yoga of the Supreme Person","The Divine and Demoniac Natures","The Divisions of Faith","Conclusion: The Perfection of Renunciation"];
+const CHSUM=["Armies assemble; signs of Pandava victory; Arjuna’s grief and five reasons not to fight.","Arjuna surrenders (2.7); science of the soul; karma-kanda; sthita-prajna.","Work as sacrifice; don’t give up duty; the soul thinks itself the doer.","Parampara; avatar; karma, vikarma, akarma; approach a guru (4.34).","Equal vision of the sage; Krishna as the well-wisher of all (5.29).","Ashtanga / dhyana yoga; regulation (6.17); Arjuna finds it impractical.","Eight material energies; pearls on a thread; four who surrender, four who don’t; iccha-dvesha.","Karma defined; remembering at death; Brahma’s day and night.","Krishna in human form; father of the universe; demigod worship and its results.","Krishna the source of all; Arjuna’s acceptance; vibhutis (opulences).","Arjuna sees the universal form; “Time I am”.","Personal vs impersonal worship: the personal is higher.","The living entity enjoys the three modes.","Goodness, passion, ignorance: symptoms, results, destinations; transcending them.","Jiva as eternal part of Krishna; Krishna in the heart (15.15).","26 divine qualities, the demoniac mind, three gates to hell, obey scripture.","Food, sacrifice, austerity and charity in the three modes.","Renunciation and the five factors of action; varnas; Krishna in the heart (18.61); surrender (18.66)."];
+
+/* Verse bank: r = ref, m = meaning (own-words summary), t = topics, x = extra note, p = from past papers */
+const V=[
+{r:"1.1",m:"Dhritarashtra asks Sanjaya what his sons and the sons of Pandu did after gathering to fight at Kurukshetra, the place of pilgrimage (dharma-kshetra).",t:"ch1",x:"Two fears in his words: the holy place might make his sons give up fighting or compromise, and the righteous Pandavas might gain the upper hand. ‘Mamakah’ (my sons) vs ‘Pandavah’ shows his partiality.",p:1},
+{r:"1.2",m:"Seeing the Pandava army arranged for battle, King Duryodhana went to his teacher Dronacharya and spoke.",t:"ch1",x:"Duryodhana approaches Drona diplomatically, not submissively. Lesson: don’t be manipulative with the one you learn from."},
+{r:"1.3",m:"Duryodhana points out the great Pandava army arranged by Drona’s own intelligent disciple, Dhrishtadyumna, son of Drupada.",t:"ch1",x:"A taunt: Drona taught the very man born to kill him. A hint that Drona should not be lenient with his old students."},
+{r:"1.4–1.6",m:"Duryodhana lists the great Pandava warriors equal to Bhima and Arjuna: Yuyudhana, Virata, Drupada, Dhrishtaketu, Chekitana, Kashiraja, Abhimanyu, the sons of Draupadi and others.",t:"ch1"},
+{r:"1.7–1.9",m:"He then names the leaders on his own side, such as Drona, Bhishma, Karna, Kripa, Ashvatthama, Vikarna and Bhurishrava, and others ready to lay down their lives for him.",t:"ch1"},
+{r:"1.10",m:"Duryodhana claims his strength, protected by Bhishma, is immeasurable, while the Pandavas’, protected by Bhima, is limited.",t:"ch1"},
+{r:"1.11",m:"He asks everyone to give full support to Grandfather Bhishma from their strategic positions.",t:"ch1"},
+{r:"1.12",m:"Then Bhishma blew his conchshell loudly, like a lion’s roar, to cheer up Duryodhana.",t:"ch1",x:"Bhishma understood Duryodhana’s anxious heart and blew the conch before Duryodhana could even approach him."},
+{r:"1.13",m:"Conches, drums, bugles and horns on the Kaurava side all sounded at once; the noise was tumultuous.",t:"ch1"},
+{r:"1.14",m:"On the other side, Krishna and Arjuna, seated on a great chariot drawn by white horses, blew their transcendental conchshells.",t:"ch1",x:"Sign of victory: the chariot was a gift of Agni, the fire-god, and the Lord Himself is present on it."},
+{r:"1.15–1.18",m:"Krishna blew Panchajanya, Arjuna Devadatta, Bhima Paundra; Yudhishthira Anantavijaya, Nakula Sughosha, Sahadeva Manipushpaka, and the other Pandava allies blew theirs.",t:"ch1"},
+{r:"1.19",m:"The sound of these conchshells shattered the hearts of Dhritarashtra’s sons and made the sky and earth tremble.",t:"ch1",x:"The Kauravas’ own conches had no such effect on the Pandavas. Fear comes from being on the wrong side of dharma."},
+{r:"1.20",m:"Arjuna, seated on the chariot whose flag bore Hanuman, took up his bow and spoke to Krishna.",t:"ch1",x:"Hanuman on the flag is another sign of victory."},
+{r:"1.21–1.23",m:"Arjuna asks Krishna (Achyuta) to draw the chariot between the two armies so he can see who has come to fight to please the evil-minded son of Dhritarashtra.",t:"ch1",x:"The Lord accepts the role of a servant (charioteer) for His devotee."},
+{r:"1.24–1.25",m:"Krishna drew the chariot between the armies in front of Bhishma, Drona and the other chiefs and said: “Partha, behold the Kurus assembled here.”",t:"ch1",x:"Krishna’s only words in Chapter 1. Placing the chariot before Bhishma and Drona exposed Arjuna’s attachment so that the teaching could begin.",p:1},
+{r:"1.26–1.27",m:"Arjuna sees fathers, grandfathers, teachers, uncles, brothers, sons, grandsons, friends and well-wishers in both armies, and is overcome with compassion.",t:"ch1"},
+{r:"1.28–1.30",m:"His limbs tremble, his mouth dries up, his hair stands on end, his bow Gandiva slips from his hand and his skin burns. He cannot stand and sees only causes of misfortune.",t:"ch1"},
+{r:"1.31–1.35",m:"Arjuna sees no good in killing his own kinsmen and wants neither victory, kingdom nor happiness. He would not kill them even for the three worlds, let alone this earth.",t:"ch1",x:"Reasons 1 and 3: misplaced compassion, and “no happiness will come from it / ingratitude to teachers”."},
+{r:"1.36",m:"Sin will overcome us if we kill such aggressors; it is not proper to kill our own kinsmen. How could we be happy by killing our own family?",t:"ch1",x:"Reason 2: fear of sinful reaction. Rebuttal: by Vedic law there is no sin in killing the six kinds of aggressors (one who poisons, sets fire to your house, attacks with weapons, plunders wealth, occupies land, or kidnaps your wife)."},
+{r:"1.37–1.42",m:"Though the Kauravas are blinded by greed, we can see the crime of destroying a family. When the dynasty is destroyed, family tradition is lost, irreligion spreads, women become polluted and unwanted population creates hellish life.",t:"ch1",x:"Reason 4: destruction of family traditions."},
+{r:"1.43",m:"Arjuna says: I have heard through disciplic succession that those who destroy family traditions live in hell.",t:"ch1 teacher",x:"Listed under ‘qualification of teacher’: Arjuna does not speculate. He quotes what he has heard from authorities (shabda via parampara)."},
+{r:"1.44–1.45",m:"Alas, how strange that we are ready to commit great sin, driven by the desire for royal happiness. It would be better for me to be killed unarmed and unresisting.",t:"ch1"},
+{r:"1.46",m:"Having said this, Arjuna cast aside his bow and arrows and sat down on the chariot, his mind overwhelmed with grief.",t:"ch1"},
+{r:"2.1",m:"Seeing Arjuna full of compassion, his mind depressed and his eyes full of tears, Madhusudana (Krishna) spoke.",t:"ch1"},
+{r:"2.2",m:"The Supreme Lord (Sri Bhagavan) said: How have these impurities come upon you? They do not befit a person who knows the value of life. They lead not to higher planets but to infamy.",t:"ishwara",x:"First use of ‘Sri Bhagavan uvaca’. Bhagavan = one who has all six opulences in full (Parashara Muni’s definition).",p:1},
+{r:"2.3",m:"Do not yield to this degrading impotence; it does not become you. Give up this petty weakness of heart and arise.",t:"ch1"},
+{r:"2.4–2.5",m:"Arjuna: How can I counterattack Bhishma and Drona, who are worthy of my worship? It is better to live by begging than to kill these great teachers; their enjoyment would be tainted with blood.",t:"ch1"},
+{r:"2.6",m:"We do not know which is better, conquering them or being conquered by them. If we killed the sons of Dhritarashtra we would not care to live.",t:"ch1",x:"Reason 5: indecision."},
+{r:"2.7",m:"Now I am confused about my duty and have lost all composure because of miserly weakness (karpanya). I ask You to tell me clearly what is best for me. Now I am Your disciple, a soul surrendered unto You. Please instruct me.",t:"ch1 teacher",x:"The turning point: friend becomes disciple, so Krishna starts teaching. Kripana (miser) = one who does not use the human form to solve life’s real problems; brahmana = one who does. Sreyas (ultimate good) vs preyas (immediately pleasant).",p:1},
+{r:"2.8",m:"I can find no way to drive away this grief that is drying up my senses, even if I win an unrivalled kingdom on earth or sovereignty like the demigods in heaven.",t:"ch1 teacher",x:"A material solution can’t remove spiritual grief. A real teacher is needed."},
+{r:"2.9–2.10",m:"Arjuna says “I shall not fight” and falls silent. Then Krishna, smiling, in the midst of both armies, speaks to the grief-stricken Arjuna.",t:"ch1"},
+{r:"2.11",m:"While speaking learned words, you are mourning for what is not worth grieving for. The wise lament neither for the living nor for the dead.",t:"soul",x:"Krishna begins with the difference between body and soul (atma-anatma viveka), because all of Arjuna’s reasons rest on the bodily conception."},
+{r:"2.12",m:"Never was there a time when I did not exist, nor you, nor all these kings; nor will any of us ever cease to be in the future.",t:"soul",x:"Key verse for the individuality and eternality of the soul. Individuality continues even after liberation: the soul does not merge.",p:1},
+{r:"2.13",m:"As the embodied soul passes in this body from boyhood to youth to old age, it similarly passes into another body at death. A sober person is not bewildered by this.",t:"soul",x:"Logic 1: the body changes, but ‘I’ stay the same.",p:1},
+{r:"2.14",m:"Happiness and distress come and go like winter and summer. They arise from sense perception, and one must learn to tolerate them without being disturbed.",t:"soul"},
+{r:"2.15",m:"One who is not disturbed by happiness and distress and stays steady in both is eligible for liberation.",t:"soul"},
+{r:"2.16",m:"The seers of truth have concluded that the temporary (the material body) does not endure and the eternal (the soul) does not change.",t:"soul"},
+{r:"2.17",m:"That which pervades the entire body is indestructible. No one can destroy the imperishable soul.",t:"soul",x:"Consciousness spread throughout the body is the symptom of the soul."},
+{r:"2.18–2.19",m:"Only the material body of the eternal, immeasurable soul comes to an end, so fight. Neither the one who thinks the soul kills nor the one who thinks it is killed understands: the soul neither kills nor is killed.",t:"soul"},
+{r:"2.20",m:"For the soul there is neither birth nor death at any time. It is unborn, eternal, ever-existing and primeval. It is not killed when the body is killed.",t:"soul",p:1},
+{r:"2.21",m:"How can a person who knows the soul is indestructible, eternal, unborn and immutable kill anyone or cause anyone to kill?",t:"soul"},
+{r:"2.22",m:"As a person puts on new garments and gives up old ones, the soul accepts new material bodies and gives up the old and useless ones.",t:"soul",x:"Logic 2: changing clothes. The purport quotes the Upanishadic image of two birds in the same tree (samāne vṛkṣe): the jiva eats the fruits, the Paramatma only watches as a friend, waiting for the jiva to turn to Him.",p:1},
+{r:"2.23–2.24",m:"The soul can never be cut by weapons, burned by fire, moistened by water or withered by wind. It is unbreakable, insoluble, everlasting, unchangeable, immovable and eternally the same.",t:"soul"},
+{r:"2.25",m:"The soul is invisible, inconceivable and unchangeable. Knowing this, you should not grieve for the body.",t:"soul"},
+{r:"2.42–2.43",m:"People of small knowledge are attached to the flowery words of the Vedas that recommend fruitive rituals for heavenly elevation, good birth and power. Wanting sense enjoyment and opulence, they say there is nothing more than this.",t:"demigods yoga",x:"Karma-kanda: pious, regulated, but aimed at material results, so it is not part of the yoga ladder."},
+{r:"2.46",m:"Whatever purpose a small well serves can be served at once by a great reservoir of water. In the same way, all the purposes of the Vedas are served for one who knows the real purpose behind them.",t:"yoga",x:"Asked in the 2022-23 comprehensive: one who serves the Supreme gets the results of all Vedic rituals automatically.",p:1},
+{r:"2.47",m:"You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself the cause of the results, and never be attached to not doing your duty.",t:"karma yoga",p:1},
+{r:"2.48",m:"Perform your duty steadily, giving up attachment to success or failure. Such equanimity is called yoga.",t:"yoga"},
+{r:"2.49",m:"Keep all abominable activities far away by devotional service (buddhi-yoga). Those who want to enjoy the fruits of their work are misers.",t:"yoga"},
+{r:"2.50",m:"One engaged in devotional service rids himself of both good and bad reactions even in this life. So strive for yoga, which is the art of all work.",t:"yoga karma"},
+{r:"2.51",m:"By engaging in devotional service, great sages free themselves from the results of work in the material world, become free from birth and death, and reach the state beyond all miseries.",t:"yoga"},
+{r:"2.56",m:"One who is not disturbed by the threefold miseries, not elated by happiness, and free from attachment, fear and anger is called a sage of steady mind.",t:"teacher",x:"Lecture 4: symptoms of a qualified teacher (sthita-prajna, 2.56–61)."},
+{r:"2.57",m:"One who is unaffected by whatever good or evil he meets, neither praising nor despising it, is firmly fixed in perfect knowledge.",t:"teacher"},
+{r:"2.58",m:"One who can withdraw his senses from sense objects, as a tortoise draws its limbs into its shell, is firmly fixed in perfect consciousness.",t:"teacher yoga",x:"Tortoise analogy = pratyahara (withdrawal of the senses)."},
+{r:"2.59",m:"The embodied soul may be restricted from sense enjoyment, though the taste for sense objects remains. But when he experiences a higher taste, he stops engaging in them and is fixed in consciousness.",t:"teacher yoga",x:"Higher taste: sense control comes from a positive spiritual experience, not just from suppression."},
+{r:"2.60",m:"The senses are so strong and impetuous that they forcibly carry away even the mind of a wise person who is trying to control them.",t:"teacher"},
+{r:"2.61",m:"One who restrains the senses, keeps them fully under control, and fixes his consciousness on Me is known as a person of steady intelligence.",t:"teacher"},
+{r:"3.8",m:"Perform your prescribed duty, for doing so is better than not working. One cannot even maintain one’s physical body without work.",t:"karma",x:"Evidence that the Gita does not recommend giving up one’s responsibilities.",p:1},
+{r:"3.9",m:"Work done as a sacrifice for Vishnu has to be performed; otherwise work causes bondage in this material world. So perform your prescribed duties for His satisfaction, and you will remain free from bondage.",t:"karma",x:"Basis of akarma: the same action, done for Krishna, produces no reaction."},
+{r:"3.27",m:"The spirit soul, bewildered by false ego, thinks himself the doer of activities that are actually carried out by the three modes of material nature.",t:"karma modes",x:"The non-doership principle. Also see 18.13–16 (the five factors of action)."},
+{r:"3.30",m:"Surrendering all your works unto Me, with full knowledge of Me, without desire for profit, without claims of ownership, and free from lethargy, fight.",t:"karma"},
+{r:"4.1",m:"Krishna: I taught this imperishable science of yoga to the sun-god Vivasvan; Vivasvan taught it to Manu, the father of mankind; and Manu taught it to Ikshvaku.",t:"teacher yoga",x:"Gita was spoken to Vivasvan before Arjuna.",p:1},
+{r:"4.2",m:"This supreme science was received through the chain of disciplic succession (parampara), and the saintly kings understood it that way. But over time the succession was broken, so the science as it is appears to be lost.",t:"teacher yoga",x:"Why the real meaning of yoga was lost: the parampara was broken."},
+{r:"4.3",m:"That very ancient science of relationship with the Supreme is told by Me to you today, because you are My devotee and friend and can understand its transcendental mystery.",t:"teacher"},
+{r:"4.6",m:"Although I am unborn, My transcendental body never deteriorates, and I am the Lord of all living entities, I still appear in every millennium in My original transcendental form.",t:"avatar",x:"An avatar does not come by karma. Like a king visiting a jail: he is not a prisoner."},
+{r:"4.7",m:"Whenever and wherever there is a decline in religious practice and a rise of irreligion, at that time I descend Myself.",t:"avatar",p:1},
+{r:"4.8",m:"To deliver the pious, to destroy the miscreants and to re-establish the principles of religion, I appear millennium after millennium.",t:"avatar",x:"He could destroy demons through His agents. He comes personally mainly to give pleasure to His devotees, and to re-establish lost knowledge.",p:1},
+{r:"4.9",m:"One who knows the transcendental nature of My appearance and activities does not take birth again in this material world after leaving the body, but attains My eternal abode.",t:"avatar"},
+{r:"4.13",m:"According to the three modes of material nature and the work associated with them, I created the four divisions of human society. Although I am their creator, know that I am the non-doer and unchangeable.",t:"varna modes",x:"Varna is by quality (guna) and work (karma), not by birth.",p:1},
+{r:"4.17",m:"The intricacies of action are very hard to understand. So one should know properly what action (karma) is, what forbidden action (vikarma) is, and what inaction (akarma) is.",t:"karma",p:1},
+{r:"4.34",m:"Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service to him. Self-realized souls can impart knowledge to you because they have seen the truth.",t:"teacher student",x:"Three qualities of a student: pranipata (submission) counters stubbornness, pariprasna (sincere inquiry) counters ignorance, seva (service) counters whimsical speculation. A fourth, honesty, is enough to begin.",p:1},
+{r:"4.35",m:"Having received real knowledge from a self-realized soul, you will never fall into such illusion again, for by this knowledge you will see that all living beings are part of the Supreme, that is, they are Mine.",t:"teacher"},
+{r:"5.18",m:"The humble sage, by virtue of true knowledge, sees with equal vision a learned and gentle brahmana, a cow, an elephant, a dog and a dog-eater.",t:"teacher soul",x:"Equal vision (sama-darshi) is a mark of the teacher and of real knowledge: he sees the soul, not the body."},
+{r:"5.29",m:"A person in full consciousness of Me, who knows Me as the ultimate beneficiary of all sacrifices and austerities, the Supreme Lord of all planets and demigods, and the friend and well-wisher of all living entities, attains peace from material miseries.",t:"ishwara karma",x:"The peace formula: the Lord is the enjoyer, the owner and the friend."},
+{r:"6.17",m:"One who is regulated in eating, sleeping, recreation and work can reduce all material pains by practising yoga.",t:"modes yoga",x:"Regulation is the key to the mode of goodness.",p:1},
+{r:"6.47",m:"Of all yogis, the one who always abides in Me with great faith, worshipping Me in loving service, is the most intimately united with Me in yoga and is the highest of all.",t:"yoga",x:"Top of the yoga ladder: bhakti.",p:1},
+{r:"7.4",m:"Earth, water, fire, air, ether, mind, intelligence and false ego: these eight make up My separated material energies.",t:"soul",x:"5 gross elements (gross body) + 3 subtle elements (subtle body). In order of subtlety: earth < water < fire < air < ether."},
+{r:"7.5",m:"Besides these, there is another, superior energy of Mine: the living entities, who exploit the resources of this inferior material nature.",t:"soul",p:1},
+{r:"7.7",m:"There is no truth superior to Me. Everything rests upon Me, as pearls are strung on a thread.",t:"ishwara",x:"We can infer the unseen thread from the necklace, and the unseen Lord from creation.",p:1},
+{r:"7.8",m:"I am the taste of water, the light of the sun and the moon, the syllable om in the Vedic mantras, the sound in ether and the ability in man.",t:"ishwara",x:"How to see God in everyday things."},
+{r:"7.9",m:"I am the original fragrance of the earth, the heat in fire, the life of all that lives, and the penances of all ascetics.",t:"ishwara"},
+{r:"7.10",m:"Know that I am the original seed of all existences, the intelligence of the intelligent, and the prowess of all powerful men.",t:"ishwara"},
+{r:"7.14",m:"This divine energy of Mine, made of the three modes of material nature, is difficult to overcome. But those who surrender unto Me can easily cross beyond it.",t:"modes",x:"The modes cannot be beaten by our own effort; we need superior help."},
+{r:"7.15",m:"Four kinds of miscreants do not surrender to Me: the grossly foolish, the lowest among mankind, those whose knowledge is stolen by illusion, and those of demoniac (atheistic) nature.",t:"ishwara",p:1},
+{r:"7.16–7.17",m:"Four kinds of pious people begin to serve Me: the distressed, the one who wants wealth, the inquisitive, and the one searching for knowledge of the Absolute. Of these, the wise one in full knowledge, engaged in pure devotion, is the best and very dear to Me.",t:"ishwara",p:1},
+{r:"7.20",m:"Those whose intelligence has been stolen by material desires surrender to demigods and follow particular rules and regulations of worship according to their own natures.",t:"demigods",p:1},
+{r:"7.25",m:"I am never manifest to the foolish and unintelligent. For them I am covered by My internal potency (yoga-maya), so the deluded world does not know Me, who am unborn and infallible.",t:"avatar ishwara",x:"Why God is not obviously visible: He reveals Himself only to those who want Him and respects the free will of those who don’t.",p:1},
+{r:"7.27",m:"All living entities are born into delusion, overcome by the dualities that arise from desire (iccha) and hate (dvesha).",t:"soul",x:"The two reasons the jiva comes to the material world: the desire to enjoy independently of Krishna, and envy of Krishna.",p:1},
+{r:"8.3",m:"Krishna: The indestructible, transcendental living entity is called Brahman, and his eternal nature is called adhyatma. Action that develops material bodies is called karma, or fruitive activity.",t:"karma",x:"The definition of karma: any action that leads to future material bodies or bondage.",p:1},
+{r:"8.5",m:"Whoever, at the end of life, leaves the body remembering Me alone at once attains My nature. Of this there is no doubt.",t:"yoga death"},
+{r:"8.6",m:"Whatever state of being one remembers when one leaves the body, that state one will attain without fail.",t:"yoga death",x:"The principle that decides the next body. Bharata Maharaja thought of a deer at death and became a deer. Because he was an advanced king and renunciant, the lesson is that even great souls must be careful, so ordinary people must be more so. Daily parallel: what we dwell on during the day shows up in our dreams.",p:1},
+{r:"8.7",m:"Therefore always think of Me and at the same time carry out your prescribed duty of fighting. With your mind and intelligence fixed on Me, you will attain Me without doubt.",t:"yoga karma",x:"Krishna’s recommendation after the 8.6 principle. Also evidence that the Gita does not ask us to give up our duties.",p:1},
+{r:"8.8",m:"One who meditates on Me as the Supreme Personality, mind constantly engaged in remembering Me and never deviating from the path, is sure to reach Me.",t:"yoga"},
+{r:"8.9",m:"Meditate on the Supreme Person as the one who knows everything, who is the oldest, the controller, smaller than the smallest, the maintainer of all, beyond material conception, inconceivable and always a person, luminous like the sun.",t:"yoga ishwara"},
+{r:"8.10",m:"One who at death fixes the life air between the eyebrows by the strength of yoga, with an undeviating mind, and remembers the Supreme Lord in full devotion, certainly attains the Supreme.",t:"yoga"},
+{r:"8.15",m:"After attaining Me, the great souls, who are yogis in devotion, never return to this temporary world full of miseries (duhkhalayam ashashvatam), because they have reached the highest perfection.",t:"yoga soul",p:1},
+{r:"8.16",m:"From the highest planet in the material world down to the lowest, all are places of misery where repeated birth and death take place. But one who reaches My abode never takes birth again.",t:"demigods"},
+{r:"8.17",m:"By human calculation, a thousand ages (catur-yugas) together make up one day of Brahma, and his night lasts just as long.",t:"demigods",x:"1 day of Brahma = 1000 catur-yugas = 4.32 billion years. His life = 100 of his years (about 311 trillion human years). Brahma is not eternal.",p:1},
+{r:"8.18–8.19",m:"At the start of Brahma’s day all living entities become manifest, and when night falls they are annihilated. Again and again, when Brahma’s day comes they become active, and at nightfall they are helplessly dissolved.",t:"demigods",x:"End of Brahma’s day = partial dissolution (lower planets). End of Brahma’s life = complete dissolution of the universe.",p:1},
+{r:"9.11",m:"Fools mock Me when I descend in a human-like form. They do not know My transcendental nature as the Supreme Lord of all that exists.",t:"avatar"},
+{r:"9.17",m:"I am the father of this universe, the mother, the support and the grandsire. I am the object of knowledge, the purifier and the syllable om. I am also the Rig, Sama and Yajur Vedas.",t:"soul ishwara",x:"Used for the jiva–God relationship: He is our father and support."},
+{r:"9.18",m:"I am the goal, the sustainer, the master, the witness, the abode, the refuge and the most dear friend. I am creation and annihilation, the basis of everything, the resting place and the eternal seed.",t:"ishwara"},
+{r:"9.21",m:"After they have enjoyed vast heavenly pleasure and their pious credits run out, they return to this mortal planet. Those who seek sense enjoyment through the Vedic rituals get only repeated birth and death.",t:"demigods",x:"Heaven (svarga) is not the goal of the Vedas."},
+{r:"9.25",m:"Those who worship the demigods take birth among the demigods; those who worship ancestors go to the ancestors; those who worship ghosts take birth among such beings; and those who worship Me live with Me.",t:"demigods",x:"Refutes “all paths lead to the same goal”: each kind of worship gets its own destination.",p:1},
+{r:"10.2",m:"Neither the demigods nor the great sages know My origin or opulences, for I am, in every respect, the source of the demigods and the sages.",t:"demigods"},
+{r:"10.8",m:"I am the source of all spiritual and material worlds. Everything emanates from Me. The wise who know this perfectly engage in My devotional service and worship Me with all their hearts.",t:"ishwara avatar demigods",p:1},
+{r:"10.12–10.13",m:"Arjuna: You are the Supreme Personality of Godhead, the ultimate abode, the purest, the Absolute Truth, eternal, the original person, unborn and the greatest. All the great sages such as Narada, Asita, Devala and Vyasa confirm this, and now You Yourself are telling me.",t:"ishwara avatar",x:"Why Arjuna mentions the sages: he is accepting Krishna’s position on the authority of the parampara, not only on his friendship with Krishna.",p:1},
+{r:"10.17–10.18",m:"Arjuna asks how he should constantly think of Krishna and in which forms to remember Him, and asks Him to describe His opulences in detail.",t:"universal"},
+{r:"10.19–10.28",m:"Krishna names His chief opulences (vibhutis), for example: the Supersoul in every heart; among the Adityas, Vishnu; among lights, the sun; among the Vedas, the Sama Veda; among the senses, the mind; among the Rudras, Shiva; among mountains, Meru; among waters, the ocean; among trees, the banyan; among sages, Narada; among weapons, the thunderbolt.",t:"universal",x:"A vibhuti only shows His energy. It is not God Himself (that would be an avatar)."},
+{r:"10.40–10.41",m:"There is no end to My divine manifestations; what I have told you is only an indication. Know that every opulent, beautiful and glorious creation springs from just a spark of My splendour.",t:"universal",p:1},
+{r:"10.42",m:"But what need is there for all this detailed knowledge? With a single fragment of Myself I pervade and support this entire universe.",t:"universal",x:"How He manages everything without being visible: by one fragment (as the Supersoul)."},
+{r:"11.3–11.4",m:"Arjuna: Though I see You here in Your actual form, I wish to see how You have entered into this cosmic manifestation. If You think I am able to see it, please show me that unlimited universal Self.",t:"universal",x:"Two reasons he asks: to see it himself, and so that in future no one can falsely claim to be God. Anyone who claims to be God can be asked to show the universal form.",p:1},
+{r:"11.5–11.8",m:"Krishna: Behold My hundreds of thousands of divine forms, the Adityas, Vasus, Rudras and every wonder, all in one place. But you cannot see Me with your present eyes, so I give you divine eyes.",t:"universal"},
+{r:"11.9–11.14",m:"Sanjaya describes the form: countless mouths, eyes and ornaments. If thousands of suns rose at once, their light might resemble it. Arjuna saw the whole universe in one place and, bewildered with his hair standing on end, bowed down and prayed with folded hands.",t:"universal"},
+{r:"11.18",m:"You are the supreme primal objective, the ultimate resting place of the universe, inexhaustible and the oldest. You maintain the eternal religion. You are the Personality of Godhead.",t:"universal"},
+{r:"11.32",m:"Krishna: Time I am, the destroyer of the worlds, and I have come here to destroy all people. Except for you (the Pandavas), all the soldiers on both sides will be killed.",t:"universal",x:"Kala (time) is one of the 5 topics. 11.33 follows: you are only an instrument (nimitta-matram).",p:1},
+{r:"12.1",m:"Arjuna asks which is more perfect: those properly engaged in Your devotional service, or those who worship the impersonal Brahman, the unmanifested.",t:"realisation",p:1},
+{r:"12.2",m:"Krishna: Those who fix their minds on My personal form and are always engaged in worshipping Me with great transcendental faith I consider most perfect.",t:"realisation",p:1},
+{r:"12.3–12.4",m:"Those who worship the unmanifested, beyond the senses, all-pervading and inconceivable, controlling their senses and working for the welfare of all, also come to Me at last.",t:"realisation"},
+{r:"12.5",m:"For those whose minds are attached to the unmanifested, impersonal feature, progress is very troublesome. Advancement in that way is always difficult for embodied beings.",t:"realisation"},
+{r:"12.6–12.7",m:"For those who worship Me, giving all their activities to Me, devoted without deviation and meditating on Me, I am the swift deliverer from the ocean of birth and death.",t:"realisation"},
+{r:"12.8",m:"Just fix your mind on Me and engage all your intelligence in Me. Thus you will live in Me always, without doubt.",t:"realisation yoga"},
+{r:"13.22",m:"The living entity in material nature follows the ways of life by enjoying the three modes of nature. Because of this association, he meets good and evil among various species.",t:"modes",x:"Relatable import: it’s like a passenger getting into different vehicles; our association with the modes decides the ‘vehicle’ (species) we get.",p:1},
+{r:"14.1–14.2",m:"Krishna will declare the supreme wisdom, the best of all knowledge, by which the sages reached perfection. One fixed in it is not born at creation nor disturbed at dissolution.",t:"modes"},
+{r:"14.3",m:"The total material substance (Brahman / mahat-tattva) is the source of birth, and I impregnate it, making the birth of all living beings possible.",t:"modes ishwara",x:"Pradhana / mahat-tattva = the unmanifested total material energy from which creation unfolds."},
+{r:"14.4",m:"All species of life are made possible by birth in this material nature, and I am the seed-giving father.",t:"soul ishwara",x:"Jiva–God relationship: father and son. Material nature is the mother."},
+{r:"14.5",m:"Material nature consists of three modes: goodness, passion and ignorance. When the eternal living entity comes into contact with nature, he becomes conditioned by these modes.",t:"modes"},
+{r:"14.6",m:"Goodness, purer than the others, is illuminating and frees one from sinful reactions. Those in it are conditioned by a sense of happiness and knowledge.",t:"modes",p:1},
+{r:"14.7",m:"Passion is born of unlimited desires and longings, and binds the embodied soul to fruitive action.",t:"modes",p:1},
+{r:"14.8",m:"Ignorance, born of darkness, deludes all embodied beings. It results in madness, laziness and sleep, which bind the conditioned soul.",t:"modes",p:1},
+{r:"14.9–14.10",m:"Goodness binds one to happiness, passion to fruitive action, ignorance to madness. The modes compete: sometimes goodness wins over the other two, sometimes passion, sometimes ignorance.",t:"modes"},
+{r:"14.11–14.13",m:"Goodness is seen when all the gates of the body are lit by knowledge. Passion shows as great attachment, fruitive work, intense endeavour and uncontrollable desire. Ignorance shows as darkness, inertia, madness and illusion.",t:"modes",x:"‘All gates illuminated by knowledge’: the eyes, ears and other senses are used to perceive things as they are and to learn, not just to enjoy.",p:1},
+{r:"14.14–14.15",m:"Dying in goodness, one reaches the pure higher planets of the great sages. Dying in passion, one is born among those attached to fruitive work. Dying in ignorance, one is born in the animal kingdom.",t:"modes",p:1},
+{r:"14.16–14.17",m:"Pious action gives pure results (goodness), action in passion gives misery, and action in ignorance gives foolishness. From goodness real knowledge develops, from passion greed, and from ignorance foolishness, madness and illusion.",t:"modes"},
+{r:"14.18",m:"Those in goodness rise to the higher planets, those in passion stay on the earthly planets, and those in abominable ignorance go down to the hellish worlds.",t:"modes",p:1},
+{r:"14.19–14.20",m:"When one sees that only the modes are acting in all activities and knows the Supreme who is beyond them, one attains My spiritual nature. Transcending the three modes, one becomes free from birth, death, old age and their distresses and can enjoy nectar even in this life.",t:"modes"},
+{r:"14.26",m:"One who engages in full devotional service, never falling down in any circumstance, at once transcends the modes of material nature and comes to the level of Brahman.",t:"modes yoga",x:"The way out of the modes is bhakti, which is transcendental (vasudeva / shuddha-sattva)."},
+{r:"14.27",m:"And I am the basis of the impersonal Brahman, which is immortal, imperishable and eternal and is the constitutional position of ultimate happiness.",t:"realisation ishwara",x:"The three features of the Absolute Truth: Brahman (impersonal effulgence, sat), Paramatma (Supersoul in the heart, sat-cit), Bhagavan (the Person, sat-cit-ananda). Bhagavan is the basis of the other two.",p:1},
+{r:"15.6",m:"That supreme abode of Mine is not lit by the sun or moon, by fire or electricity. Those who reach it never return to this material world.",t:"ishwara"},
+{r:"15.7",m:"The living entities in this conditioned world are My eternal fragmental parts. Because of conditioned life, they struggle very hard with the six senses, which include the mind.",t:"soul",x:"Jiva is part and parcel of God: same quality, tiny quantity, eternally individual. Like a leaf of a tree, healthy only when connected to the whole.",p:1},
+{r:"15.15",m:"I am seated in everyone’s heart, and from Me come remembrance, knowledge and forgetfulness. By all the Vedas I am to be known; indeed, I am the compiler of Vedanta, and I am the knower of the Vedas.",t:"ishwara realisation soul",x:"Paramatma facilitates remembrance and forgetfulness. Forgetfulness is mercy: we don’t carry the pain of past lives, and we forget dreams when we wake.",p:1},
+{r:"16.1–16.3",m:"Twenty-six divine qualities, including fearlessness, purity of existence, cultivating knowledge, charity, self-control, sacrifice, study of the Vedas, austerity, simplicity, non-violence, truthfulness, freedom from anger, renunciation, peacefulness, not finding fault, compassion, freedom from greed, gentleness, modesty, determination, vigour, forgiveness, fortitude, cleanliness, and freedom from envy and the passion for honour.",t:"demoniac"},
+{r:"16.4",m:"Pride, arrogance, conceit, anger, harshness and ignorance are the qualities of those born of demoniac nature.",t:"demoniac",x:"First listed: pride (dambha). It comes first because pride is the root: a proud person won’t accept any authority, scripture or correction.",p:1},
+{r:"16.5",m:"Divine qualities lead to liberation and demoniac qualities to bondage. Do not worry, Arjuna, for you are born with divine qualities.",t:"demoniac",x:"Inner intent: Arjuna was worried that fighting might be demoniac. Krishna reassures him that following duty under His guidance is divine. A sincere person who worries about having demoniac qualities is already on the divine side.",p:1},
+{r:"16.7–16.8",m:"The demoniac don’t know what to do and what not to do; they have no cleanliness, good conduct or truth. They say the world is unreal, has no foundation and no God in control, and that it is produced by sex desire with no cause other than lust.",t:"demoniac",x:"Demoniac view of creation: no creator, no purpose, born of lust.",p:1},
+{r:"16.9–16.10",m:"Following such conclusions, lost to themselves and without intelligence, they take up harmful, horrible work meant to destroy the world. Taking shelter of insatiable lust, pride and false prestige, they are attracted by the impermanent.",t:"demoniac"},
+{r:"16.11–16.12",m:"They believe gratifying the senses is the prime necessity of human civilization. Their anxiety is endless; bound by hundreds of thousands of desires, lust and anger, they get money by illegal means for sense gratification.",t:"demoniac",x:"Prime necessity of civilization (demoniac view): sense gratification. Outcome: endless anxiety and exploitation.",p:1},
+{r:"16.13–16.15",m:"The demoniac person thinks: so much wealth I have today and I will gain more; that enemy I have killed and I will kill others; I am the lord of everything, the enjoyer, perfect, powerful and happy; I will perform sacrifices, give some charity and rejoice.",t:"demoniac",x:"How a demoniac person sees himself: as the lord and enjoyer."},
+{r:"16.16–16.17",m:"Perplexed by anxieties and bound by illusion, attached to sense enjoyment, they fall into hell. Self-satisfied and impudent, deluded by wealth and false prestige, they sometimes perform sacrifices in name only, without following any rules.",t:"demoniac",x:"Features of demoniac sacrifice: for show and prestige, in name only, without rules or authority.",p:1},
+{r:"16.18",m:"Bewildered by false ego, strength, pride, lust and anger, the demons become envious of the Supreme Lord, who is in their own bodies and in others’, and blaspheme real religion.",t:"demoniac",x:"Attitude towards God: envy and blasphemy."},
+{r:"16.19–16.20",m:"The envious and mischievous, the lowest of men, are cast again and again into demoniac species. Taking repeated birth there, they can never approach Me and gradually sink to the most abominable condition.",t:"demoniac"},
+{r:"16.21",m:"There are three gates leading to hell: lust, anger and greed. Every sane person should give them up, for they lead to the degradation of the soul.",t:"demoniac",p:1},
+{r:"16.22",m:"One who has escaped these three gates does what is good for self-realization and gradually reaches the supreme destination.",t:"demoniac"},
+{r:"16.23",m:"One who discards scriptural injunctions and acts on his own whims attains neither perfection, nor happiness, nor the supreme destination.",t:"demoniac teacher",x:"Disregarding scripture is the demoniac quality; a ‘guru’ who rejects scripture fails this test.",p:1},
+{r:"16.24",m:"So one should understand what is duty and what is not by the regulations of the scriptures. Knowing these rules, one should act so as to be gradually elevated.",t:"demoniac",x:"How to know one’s duty factually (Ch 16): from scripture.",p:1},
+{r:"17.8",m:"Foods in goodness increase the duration of life, purify one’s existence and give strength, health, happiness and satisfaction. They are juicy, fatty, wholesome and pleasing to the heart.",t:"modes",p:1},
+{r:"17.9",m:"Foods that are too bitter, too sour, salty, hot, pungent, dry and burning are dear to those in passion. They cause distress, misery and disease.",t:"modes",p:1},
+{r:"17.10",m:"Food cooked more than three hours before it is eaten, tasteless, decomposed, putrid, made of leftovers and untouchable things is dear to those in ignorance.",t:"modes",p:1},
+{r:"17.11",m:"Sacrifice in goodness is performed according to scripture, as a duty, by those who want no reward.",t:"modes",p:1},
+{r:"17.12",m:"Sacrifice in passion is performed for some material benefit, or for the sake of pride.",t:"modes",p:1},
+{r:"17.13",m:"Sacrifice in ignorance disregards scripture: no prasadam is distributed, no Vedic hymns are chanted, the priests are not paid, and there is no faith.",t:"modes",p:1},
+{r:"17.14",m:"Austerity of the body: worship of the Supreme Lord, the brahmanas, the spiritual master and superiors like father and mother, plus cleanliness, simplicity, celibacy and non-violence.",t:"modes",p:1},
+{r:"17.15",m:"Austerity of speech: speaking words that are truthful, pleasing, beneficial and not agitating to others, and regularly reciting Vedic literature.",t:"modes",p:1},
+{r:"17.16",m:"Austerity of the mind: satisfaction, simplicity, gravity, self-control and purity of existence.",t:"modes",p:1},
+{r:"17.17",m:"This threefold austerity, performed with transcendental faith, without expecting material benefit and only for the Supreme, is austerity in goodness.",t:"modes"},
+{r:"17.18",m:"Austerity done out of pride, to gain respect, honour and worship, is in passion. It is neither stable nor permanent.",t:"modes",p:1},
+{r:"17.19",m:"Austerity done foolishly, by torturing oneself, or to destroy or injure others, is in ignorance.",t:"modes",p:1},
+{r:"17.20",m:"Charity given out of duty, without expecting anything back, at the proper time and place, to a worthy person, is in goodness.",t:"modes",p:1},
+{r:"17.21",m:"Charity given expecting something in return, desiring fruitive results, or given grudgingly, is in passion.",t:"modes",p:1},
+{r:"17.22",m:"Charity given at an impure place, at the wrong time, to unworthy people, or without proper attention and respect, is in ignorance.",t:"modes",p:1},
+{r:"18.7",m:"Prescribed duties should never be renounced. Giving up one’s prescribed duty out of illusion is renunciation in ignorance.",t:"modes karma",p:1},
+{r:"18.8",m:"One who gives up prescribed duties as troublesome, or out of fear of bodily discomfort, renounces in passion and never gets the result of real renunciation.",t:"modes"},
+{r:"18.9",m:"When one performs prescribed duty only because it ought to be done, giving up attachment to it and to its fruit, the renunciation is in goodness.",t:"modes"},
+{r:"18.13–18.14",m:"There are five causes of every action, as described in Vedanta: the place of action (the body), the performer, the various senses, the many kinds of endeavour, and finally the Supersoul.",t:"karma",x:"Non-doership: we are only one of five factors, so we can’t claim to be the sole doer.",p:1},
+{r:"18.15–18.16",m:"Whatever right or wrong action a person performs by body, mind or speech is caused by these five factors. So one who thinks himself the only doer, not considering the five factors, is not very intelligent and cannot see things as they are.",t:"karma"},
+{r:"18.20–18.22",m:"Knowledge in goodness sees one undivided spiritual nature in all beings. Knowledge in passion sees a different kind of being in every body. Knowledge in ignorance clings to one kind of work as everything, without knowing the truth, and is very meagre.",t:"modes"},
+{r:"18.23–18.25",m:"Action in goodness is regulated, done without attachment, love or hatred, and without desire for results. Action in passion is a great effort to satisfy one’s desires, done from false ego. Action in ignorance is done in illusion, ignoring scripture and without concern for future bondage or harm to others.",t:"modes"},
+{r:"18.26–18.28",m:"The worker in goodness is free from false ego, determined, enthusiastic and steady in success and failure. The worker in passion is attached to results, greedy, envious and impure, and moved by joy and sorrow. The worker in ignorance acts against scripture and is materialistic, obstinate, cheating, insulting, lazy, morose and procrastinating.",t:"modes"},
+{r:"18.29–18.32",m:"Understanding in goodness knows what should and should not be done, what to fear and what not, and what binds and what liberates. Understanding in passion cannot tell religion from irreligion. Understanding in ignorance takes irreligion for religion and always heads in the wrong direction.",t:"modes"},
+{r:"18.33–18.35",m:"Determination in goodness is unbreakable and controls the mind, life and senses through yoga. Determination in passion holds on to religion, wealth and sense pleasure for their fruits. Determination in ignorance cannot go beyond dreaming, fear, lamentation, moroseness and illusion.",t:"modes"},
+{r:"18.36–18.39",m:"Happiness in goodness is like poison at first but nectar at the end, and awakens one to self-realization. Happiness in passion comes from the senses meeting their objects: nectar at first, poison at the end. Happiness in ignorance is blind to self-realization, a delusion from start to finish, coming from sleep, laziness and illusion.",t:"modes",p:1},
+{r:"18.42",m:"Peacefulness, self-control, austerity, purity, tolerance, honesty, knowledge, wisdom and religiousness are the natural qualities by which brahmanas work.",t:"varna"},
+{r:"18.43",m:"Heroism, power, determination, resourcefulness, courage in battle, generosity and leadership are the natural qualities of work for kshatriyas.",t:"varna"},
+{r:"18.44",m:"Farming, cow protection and business are the natural work of vaishyas; for shudras there is labour and service to others.",t:"varna"},
+{r:"18.45–18.46",m:"By following his own qualities of work, every person can become perfect. By worshipping the Lord, the source of all beings who pervades everything, a person can attain perfection through his own work.",t:"varna karma",x:"Varna is about using one’s nature in the service of the Lord; any varna can reach perfection."},
+{r:"18.61",m:"The Supreme Lord is situated in everyone’s heart and directs the wanderings of all living entities, who are seated as if on a machine (yantra) made of material energy.",t:"ishwara soul",x:"Yantra = the body, a machine given by the Lord according to our desires and karma. Like a car: someone else built it, we only drive it, it wears out, and we change it. Two beings live in the heart: the jiva and the Paramatma. A whale’s soul is not bigger than a virus’s: every soul is the same tiny size, and only the machine differs.",p:1},
+{r:"18.63",m:"Thus I have explained to you knowledge still more confidential. Deliberate on this fully, and then do what you wish to do.",t:"ch18",x:"Krishna respects free will: He guides, but we must choose to apply it.",p:1},
+{r:"18.65",m:"Always think of Me, become My devotee, worship Me and offer your homage to Me. Thus you will come to Me without fail. I promise you this because you are My very dear friend.",t:"ch18",x:"One of the two conclusive verses of Ch 18 (with 18.66).",p:1},
+{r:"18.66",m:"Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.",t:"ch18 teacher",x:"Surrender to Krishna is shown in practice by surrendering to His bona fide representative, the spiritual teacher. It can’t be bypassed.",p:1},
+{r:"18.67",m:"This confidential knowledge may never be explained to those who are not austere, not devoted, not engaged in devotional service, or to one who is envious of Me.",t:"ch18",p:1},
+{r:"18.72",m:"Krishna: Have you heard this with an attentive mind? And are your ignorance and illusions now dispelled?",t:"ch18",x:"He asks as a teacher checking that the student has understood, and so that Arjuna confirms it for the world.",p:1},
+{r:"18.73",m:"Arjuna: My dear Krishna, O infallible one (Achyuta), my illusion is now gone. I have regained my memory by Your mercy (prasada). I am now firm and free from doubt and ready to act on Your instructions.",t:"ch18",x:"Achyuta: the one who never falls, unlike Arjuna, who had fallen into illusion. Prasada here means Krishna’s mercy, by which all his doubts were cleared.",p:1},
+{r:"18.74–18.77",m:"Sanjaya: Hearing this wonderful conversation, my hair stands on end. By the mercy of Vyasa I heard it directly. As I remember it, and the wonderful form of Lord Krishna, I am struck with wonder again and again and rejoice.",t:"ch18 universal",x:"18.77: Sanjaya is remembering the universal form, so Arjuna was not the only one who saw it.",p:1},
+{r:"18.78",m:"Wherever there is Krishna, the master of all mystics, and Arjuna, the supreme archer, there will surely also be opulence, victory, extraordinary power and morality. That is my opinion.",t:"ch18",x:"The last verse: Sanjaya to Dhritarashtra, meaning don’t hope for your sons’ victory. Dhritarashtra heard the entire Gita and was not changed at all.",p:1}
+];
+const TOP={ch1:"Chapter 1 & setting",teacher:"Teacher & parampara",student:"Qualities of a student",soul:"Science of the soul",ishwara:"Ishwara (God)",avatar:"Avatar",realisation:"Levels of God realisation",demigods:"Demigods & time",karma:"Karma",modes:"Modes of nature",demoniac:"Divine & demoniac",varna:"Varna & ashrama",universal:"Vibhuti & universal form",yoga:"Yoga",death:"Death & next life",ch18:"Chapter 18 conclusion"};
+
+const L=[
+["1","Introduction to the Bhagavad Gita",[],"Gita = ‘song of God’ and the science of our relationship with the Supreme. 700 verses in 18 chapters, from the Bhishma Parva of the Mahabharata. Five topics: Ishvara, jiva, prakriti, kala, karma. It is non-sectarian and practical: Arjuna fights; he does not renounce."],
+["2","Ways of gaining knowledge: pratyaksha and anumana",[],"Pratyaksha = direct sense perception; anumana = inference built on perception. Both suffer the four defects: making mistakes (bhrama), illusion (pramada), cheating propensity (vipralipsa) and imperfect senses (karanapatava). Examples: blind men and the elephant; China’s ‘smash sparrows’ campaign."],
+["3","Shabda pramana and the Vedas",[],"Shabda = knowledge received by hearing from a perfect source. The Vedas are apaurusheya (not man-made), so they are beyond the four defects. Not mythology: vast size, elegant structure (Gita placed in the middle of the Mahabharata), consistency, and the lives of its followers."],
+["4","Qualification of teacher",["2.7","2.8","2.56","2.57","2.58","2.59","2.60","2.61","4.1","4.2","4.3","4.34","4.35","1.43","5.18"],"Must come in a bona fide parampara; an acharya teaches by example; guru-sadhu-shastra agree; takes no money for spiritual knowledge and uses no cheap miracles; sthita-prajna (2.56–61); equal vision (5.18)."],
+["5","Qualification of student",["4.34"],"Pranipata (submission), pariprasna (relevant inquiry) and seva (service). Honesty is enough to begin. The best service is to hear attentively."],
+["6","Discussion: questions on qualification of teacher",[],"Case studies: the ‘self-realized’ guru with no teacher, the ‘guru’ who never read scripture, miracle-workers, ‘I invented a new path’. Each fails the parampara and guru-sadhu-shastra tests."],
+["7","Background of the Mahabharata war",[],"Dhritarashtra (blind) and Pandu; Lakshagriha (the house of lac); Khandavaprastha turned into Indraprastha; the dice game and Draupadi; 12 years of exile + 1 incognito; Krishna’s peace mission for 5 villages refused; Duryodhana and Arjuna come to Krishna for help."],
+["8","War announced and signs of victory of the Pandavas",["1.1","1.2","1.3","1.4","1.7","1.10","1.11","1.12","1.13","1.14","1.15","1.19","1.20","1.21","1.24"],"Duryodhana’s diplomacy with Drona; Bhishma’s conch; signs of victory: Krishna on the chariot, Hanuman on the flag, the chariot given by Agni, and the conches shattering the Kauravas’ hearts."],
+["9","Arjuna’s considerations",["1.24","1.26","1.28","1.31","1.36"],"Krishna’s only words in Ch 1: “Partha, behold the Kurus”. Arjuna’s compassion turns to grief."],
+["10–11","Arjuna’s considerations and indecision",["1.31","1.36","1.37","1.43","1.44","1.46"],"Five reasons: misplaced compassion, fear of sin, no happiness / ingratitude, destruction of family traditions, indecision. Know each of Krishna’s rebuttals."],
+["12","Arjuna surrenders to Krishna; value of the human form of life",["2.1","2.2","2.3","2.4","2.6","2.7"],"Karpanya; kripana vs brahmana; sreyas vs preyas. Why Krishna stayed silent until 2.7. Humans and animals share eating, sleeping, defending and mating; only humans can ask ‘what is my dharma?’"],
+["13","Krishna begins with the science of the soul",["2.11","2.13","2.22","7.4"],"Why start with atma-anatma viveka: Arjuna’s reasons were all bodily. Two logics: boyhood→youth→old age (2.13) and changing clothes (2.22)."],
+["14","Science of the soul: what it is and its characteristics",["2.13","2.14","2.16","2.17","2.20","2.22","2.23","2.25","15.15"],"Sat-cit-ananda; tiny (1/10,000th of the tip of a hair); located in the heart; consciousness is its symptom; gross body (5 elements) and subtle body (mind, intelligence, false ego)."],
+["15","Soul: individuality, relationship with God, yoga",["2.12","9.17","14.4","15.7","5.18"],"Individual forever (2.12); eternal part and parcel (15.7); Krishna the seed-giving father (14.4). Comes here because of iccha and dvesha (7.27)."],
+["16","Ishwara 1: creation means a creator",["7.7","7.8","7.9","7.10"],"Design implies a designer (the housefly and dragonfly examples); pearls on a thread (7.7); seeing God in everyday things (7.8–10)."],
+["17","Ishwara 2",["2.2","10.8","10.12","5.29","14.27","9.18","15.15","18.61","15.6"],"Bhagavan = all six opulences in full (Parashara Muni). Evidence that Krishna is God. Paramatma in the heart (15.15, 18.61)."],
+["18","Avatar",["7.7","10.8","10.12","4.6","4.7","4.8","4.9","7.25","9.11"],"He descends by His own will, not by karma (king visiting a jail); reasons (4.7–8); why He is not always obvious (7.25); fools mock Him (9.11)."],
+["19","Three levels of God realisation; personal vs impersonal path",["14.27","2.22","9.18","18.61","15.15","12.1","12.2","12.3","12.5","12.6","12.8"],"Brahman, Paramatma, Bhagavan, like seeing a mountain from far, nearer and up close (or sunshine, sun-disk, sun-god). Ch 12: personal worship is higher and easier."],
+["20–21","Demigods",["7.20","9.25","10.2","10.8","8.17","9.21","2.42","8.16"],"Demigods are empowered jivas, managers of the universe. They are not eternal (‘amar’ only relative to us). Brahma’s day; worship results differ (9.25); heaven is temporary (9.21)."],
+["—","MID-SEM (6 Oct 2026)",[],"Everything above was in the mid-sem; the comprehensive covers the whole course."],
+["21","Karma 1",["8.3","4.17","3.9","3.8","2.47","3.30","3.27","5.29"],"Definition (8.3); sakarma, vikarma, akarma (4.17); work as yajna (3.9); don’t give up work (3.8)."],
+["22","Karma 2",["8.3","4.17","3.9","3.8","2.47","3.30","3.27","18.13","18.15","5.29"],"Prarabdha / aprarabdha / kuta / bija; sakarma and vikarma don’t cancel out; akarma burns reactions; five factors of action (18.13–16); karma as God’s compassion."],
+["23–25","Modes of material nature",["13.22","14.5","14.6","14.11","14.14","14.18","14.19","14.26","17.8","17.11","17.14","17.20","7.14","18.7","18.20","18.36","6.17"],"Goodness, passion and ignorance: symptoms, binding, destinations, food, sacrifice, austerity, charity, knowledge, action, worker, understanding, determination, happiness. Cultivate a mode by association and food; regulation (6.17)."],
+["26","Divine and demoniac nature",["16.1","16.4","16.5","16.7","16.11","16.16","16.21","16.23","16.24","4.13"],"26 divine qualities; the demoniac worldview; three gates to hell; follow scripture."],
+["27","Varna and ashrama system, dharma",["18.42","18.43","18.44","18.45","4.13"],"Four varnas by guna and karma, not birth; four ashramas (brahmachari, grihastha, vanaprastha, sannyasa); today’s birth-based caste is a distortion."],
+["28","Universal form and time",["10.8","10.17","10.19","10.40","10.42","11.3","11.5","11.9","11.18","11.32","15.15"],"Vibhuti vs avatar; why Arjuna asked to see the universal form; his reaction; ‘Time I am’ (11.32)."],
+["29","Introduction to yoga",["8.5","8.6","8.7","8.8","8.9","8.10","2.47","2.48","2.50","2.51"],"Yoga = linking with the Supreme. The ladder: karma → jnana → dhyana → bhakti. Remembrance at death (8.5–6)."]
+];
+
+/* Concept notes */
+const N=[
+["Course basics: what the Gita is",[
+"<b>Bhagavad Gita</b>: literally ‘song of God’. Its deeper meaning is the <b>science of our relationship with the Supreme</b>. It is called a science because it gives definite results when practised under proper guidance, but the results depend on the practitioner’s consciousness.",
+"700 verses, 18 chapters, from the Bhishma Parva of the Mahabharata. Arjuna and Krishna speak; Sanjaya narrates to Dhritarashtra.",
+"<b>5 subject matters</b>: Ishvara (God), jiva (living entity), prakriti (material nature), kala (time), karma (action). Without knowing all five, our approach stays sentimental.",
+"How they relate: the pure jiva (part of Ishvara) wants to enjoy independently, so it gets a material covering in some mode of prakriti, performs karma, all under the influence of kala.",
+"<b>Non-sectarian</b>: it deals with universal truths about the soul, God and nature that apply to every living being. Names like Krishna (‘all-attractive’) and Rama (‘all-pleasing’) describe qualities, not a sect.",
+"<b>Doesn’t ask you to give up responsibilities</b>: 3.8 (work is better than not working), 18.7 (never renounce prescribed duty), 8.7 (remember Me and fight), 2.47; and Arjuna actually fights.",
+"<b>Why a battlefield?</b> If Arjuna could hear it with a war about to start, we have no excuse to put off hearing it. The Gita is for practical life in a crisis, not for retreating to the Himalayas.",
+"Why Ch 1 is included though Krishna hardly speaks: it sets the scene, shows Duryodhana’s wrong attitude vs Arjuna’s, and shows the problem (bodily attachment) that the rest of the Gita solves."]],
+["Pramanas and the four defects",[
+"Three ways of gaining knowledge: <b>pratyaksha</b> (direct sense perception), <b>anumana</b> (inference / reasoning) and <b>shabda</b> (hearing from an authoritative source).",
+"<b>Four defects</b> of conditioned beings: <b>bhrama</b> (we make mistakes), <b>pramada</b> (we are in illusion), <b>vipralipsa</b> (a tendency to cheat) and <b>karanapatava</b> (imperfect senses).",
+"Pratyaksha and anumana always suffer from these defects; anumana is only as good as the perceptions it is built on. Shabda from a perfect source (the Vedas, apaurusheya) is free of them.",
+"‘Seeing is believing’ fails: we can’t see our own back, atoms, or our great-grandfather, yet we accept them. Most of what we know, we know by hearing.",
+"<b>Smash sparrows campaign</b> (China): sparrows were seen eating grain, so they were killed. But they also ate the locusts and insects; crops failed and millions died in the famine. The lesson: limited sense perception (and inference built on it) is dangerous.",
+"<b>Blind men and the elephant</b>: each touches one part and draws a different conclusion. Sense perception gives only partial knowledge.",
+"‘Hari’s new theory of the universe from the Delhi Metro’: mental speculation (anumana on limited data), open to all four defects.",
+"Vedas are not mythology: the British (Macaulay’s education policy) spread the term to make Indians feel inferior about their heritage. Counter-evidence: huge volume and elegant organisation (the Gita placed in the middle of the Mahabharata, the most confidential teaching in the middle chapters), internal consistency, and ‘a tree is known by its fruits’ (the exemplary lives of its followers)."]],
+["Qualifications of a spiritual teacher",[
+"<b>Primary</b>: belongs to a bona fide <b>disciplic succession</b> (parampara, 4.1–2). This guarantees the knowledge is not manufactured but received from Krishna, so it is free of the four defects.",
+"The <b>four sampradayas</b> come from the Lord through Brahma, Lakshmi (Sri), Shiva (Rudra) and the four Kumaras.",
+"<b>Acharya</b> = one who teaches by his own example and practises what he preaches.",
+"<b>Three-point check</b>: guru, sadhu (previous saints) and shastra (scripture) must agree. This also lets the student check the teacher instead of following blindly.",
+"Takes <b>no money</b> for spiritual knowledge; does <b>no cheap miracles</b>; is absorbed in God and has realised the Gita’s conclusion; is sthita-prajna (2.56–61) and sees with equal vision (5.18).",
+"Academic scholarship is <b>not</b> a criterion: even an unlettered person can be a bona fide teacher if he has these qualifications.",
+"<b>Why a living, personal teacher?</b> He can correct and chastise us, point out our mistakes, and only in personal association do we pick up qualities and experience love. Studying alone leaves us to our own defects.",
+"Surrender to Krishna (18.66) is expressed as surrender to His representative; it can’t be bypassed. Arjuna had Krishna in both roles.",
+"Surrender here is <b>sweet and secure</b>: the teacher’s qualifications rule out exploitation, so the relationship gives security and joy.",
+"Red flags in case studies: ‘no teacher, self-realised by meditation’, ‘never read scripture, teaches free thinking’ (self-contradictory: then why should his followers read him?), ‘a new easy path not in the Vedas’, ‘magical touch and miracles’, ‘followers call him God and he stays silent’.",
+"Analogies: <b>milk touched by a serpent’s lips</b> (the Gita from an unqualified speaker becomes poison); <b>a drowning man can’t save others</b> (don’t preach half-baked knowledge without mastery and authorisation)."]],
+["Qualifications of a student (BG 4.34)",[
+"<b>Pranipata</b>, submission. It counters <b>stubbornness</b>.",
+"<b>Pariprasna</b>, relevant, sincere inquiry. It counters <b>ignorance</b>. The purport condemns both blind following and absurd inquiry: questions that are only academic or about material advancement are ‘absurd’; questions with practical value for spiritual progress are encouraged.",
+"<b>Seva</b>, service. It counters <b>whimsical mental speculation</b>. The most important service is <b>attentive hearing</b>, which pleases the teacher most.",
+"Fourth: <b>honesty / truthfulness</b> with the teacher. It is enough to start with, since the teacher can train the rest.",
+"Three essential qualities of a disciple (as asked in papers): submission, inquiry, service.",
+"You don’t have to be free of all vices before approaching a teacher; sincerity and honesty are what matter."]],
+["Background of the Mahabharata and Chapter 1",[
+"Dhritarashtra was born blind, so Pandu ruled; after Pandu’s death Duryodhana schemed against the Pandavas.",
+"<b>Lakshagriha</b>: the house of lac built to burn the Pandavas alive. They escaped. It shows Duryodhana’s murderous envy.",
+"<b>Khandavaprastha</b>: barren land given to the Pandavas as their ‘half’ of the kingdom. They turned it into the opulent Indraprastha, which shows their merit and the Kauravas’ injustice (and fed Duryodhana’s envy).",
+"Dice game, insult of Draupadi, 12 years of exile + 1 year incognito. Krishna’s peace mission asked for just 5 villages; Duryodhana refused even land the size of a needle-point.",
+"<b>Duryodhana and Arjuna meet Krishna</b>: Duryodhana sat at His head, Arjuna at His feet; Krishna saw Arjuna first. Choice: Krishna’s huge army (Narayani sena) or Krishna alone, unarmed. Arjuna chose Krishna. Significance: a devotee chooses the Lord over material power, and that decided the war.",
+"<b>BG 1.1, Dhritarashtra’s fears</b>: that the holy place (dharma-kshetra) might make his sons compromise, and that the righteous Pandavas would prevail. ‘My sons’ vs ‘Pandu’s sons’ shows his partiality.",
+"<b>Duryodhana with Drona</b>: diplomatic and hypocritical, not submissive. He reminds Drona that he taught Dhrishtadyumna (born to kill Drona), hinting at Drona’s leniency, and praises Bhishma and others. Bad qualities that block good instruction: manipulation and pride.",
+"<b>Bhishma’s conch</b> (1.12): he understood Duryodhana’s anxiety and cheered him up before Duryodhana could even approach him.",
+"<b>Signs of Pandava victory</b>: Krishna on their side; the chariot given by Agni; Hanuman on Arjuna’s flag; white horses; transcendental conches whose sound shattered the Kauravas’ hearts. The Pandavas were not shaken by the Kaurava conches. Fear and anxiety come from being against dharma; the Pandavas’ confidence came from Krishna.",
+"Krishna’s only words in Ch 1 (1.25): “Partha, behold the Kurus assembled here”. He parks the chariot before Bhishma and Drona and lets Arjuna’s attachment surface.",
+"<b>Arjuna’s 5 reasons</b> and Krishna’s rebuttals: (1) misplaced <b>compassion</b>: if Duryodhana rules, the whole kingdom suffers, so fighting is the real compassion; (2) <b>fear of sinful reaction</b>: killing the six kinds of aggressors brings no sin; (3) <b>no happiness / ingratitude</b> to teachers: the teachers would be pleased only if Arjuna stood for dharma; (4) <b>destruction of family traditions</b>: if Duryodhana wins, exploitation and disrespect of saintly people will destroy values for generations; (5) <b>indecision</b>: one must do one’s prescribed duty.",
+"<b>Why Krishna stays silent</b> through Ch 1 and early Ch 2: friendly talk can’t be conclusive, and instruction works only once the student submits. When Arjuna says ‘I am Your disciple’ (2.7), Krishna begins. Lesson: approach with submission to receive knowledge.",
+"<b>Kripana vs brahmana</b>: the miser has wealth (the human form, intelligence) but doesn’t use it to solve life’s problems; the brahmana does. <b>Sreyas</b> = ultimate good; <b>preyas</b> = immediately pleasant.",
+"Why start with the soul: all of Arjuna’s reasons were based on the bodily conception, so Krishna first removes that root misconception. Unless you know who you are, you can’t know your duty."]],
+["Human life, dharma and the problems of life",[
+"Common to humans and animals: <b>eating, sleeping, defending, mating</b>. Only humans can inquire ‘what is my dharma?’ (athato brahma jijnasa). ‘The ability to defend makes humans unique’ is false: animals defend too.",
+"<b>Four limbs of dharma</b>: truthfulness (satya), austerity (tapa), cleanliness (shaucha), mercy (daya).",
+"<b>Sanatana dharma</b>: the eternal function of the soul, which is loving service to God. It does not change with the body, so it is not sectarian.",
+"<b>Four real problems</b> of conditioned life: birth, death, old age, disease (janma-mrityu-jara-vyadhi).",
+"<b>Three kleshas</b> (miseries): <b>adhyatmika</b>, from one’s own body and mind (fever, anxiety); <b>adhibhautika</b>, from other living beings (a mosquito bite, an enemy); <b>adhidaivika</b>, from nature or the demigods (earthquake, flood, drought).",
+"The material world is <b>duhkhalayam ashashvatam</b> (8.15), a temporary place full of misery. The practical lesson: work to get out of the cycle of birth and death through devotional service.",
+"Liberation = freedom from birth and death and return to one’s original spiritual position of serving God. The soul does <b>not</b> merge into God.",
+"Vedic vs modern: natural cleaners (e.g. soap-nuts) vs chemical detergents that pollute water; milk from protected, loved cows vs mechanised dairies with hormones and cruelty. Higher consciousness, simpler, sustainable living."]],
+["Science of the soul",[
+"<b>Nature</b>: sat-cit-ananda, which means eternal, full of knowledge, blissful. Our own nature shows it: we want to live forever, we keep seeking knowledge, we chase happiness, and we return to this default after temporary setbacks.",
+"<b>Symptom</b>: consciousness, which spreads through the body (2.17). Three aspects of consciousness: <b>thinking, feeling, willing</b>.",
+"<b>Size</b>: 1/10,000th of the tip of a hair (Shvetashvatara Upanishad). <b>Location</b>: in the region of the heart.",
+"<b>Gross body</b>: earth, water, fire, air, ether. In order of subtlety: earth < water < fire < air < ether, so ether (whose quality is sound) is the most subtle.",
+"<b>Subtle body</b>: <b>mind</b> (thinking, feeling, willing; accepts and rejects), <b>intelligence</b> (discriminates and decides), <b>false ego</b> (identifies ‘I am this body’).",
+"<b>Two logics</b> in Ch 2: the body changes from boyhood to youth to old age but I stay the same (2.13); like changing old clothes for new ones (2.22). Others: a dead body has every part, yet something is missing; matter never produces life or emotions.",
+"<b>The soul sees without the senses</b>: in a dream we see and hear with our eyes and ears shut and the body lying in bed.",
+"<b>Pain and pleasure come from identifying with the body</b>: a scratch on <i>your</i> car hurts you, one on a stranger’s doesn’t; in a video game you feel the avatar’s ‘death’ only while you identify with it.",
+"<b>Individuality</b> (2.12): we always existed and always will, as individuals. Souls never merge into each other or into God, even at liberation.",
+"<b>Relationship with God</b>: eternal fragmental part (15.7); Krishna the seed-giving father (14.4), the father of the universe (9.17). ‘Part’ = same quality as God in tiny quantity; ‘parcel’ = a distinct individual. Like a leaf of a tree, we are healthy only when connected to and serving the whole.",
+"<b>Jiva vs Ishvara</b>. Similar: both sat-cit-ananda, both conscious persons. Different: the jiva is tiny, God is unlimited; the jiva can be covered by maya, God never is; God controls, the jiva is controlled; God is in every heart, the jiva is in one body.",
+"<b>Why we come here</b> (7.27): <b>desire</b> to enjoy independently of Krishna and <b>envy</b> of Him.",
+"<b>Why God doesn’t force us to stay</b>: <b>free will</b>. Love cannot be forced.",
+"<b>Why a material body?</b> The soul doesn’t need one, but to enjoy matter it needs material senses. There are so many species because there are so many kinds of desires and karma; the body is given according to our <b>desires and karma</b> (and the modes).",
+"Size of soul is the same in a whale and a virus; only the body-machine (yantra, 18.61) differs. Karma doesn’t change the soul’s size."]],
+["Ishwara: God, Bhagavan, Paramatma",[
+"<b>Creation implies a creator</b>: complex design needs a designer. The housefly’s and dragonfly’s flight and vision far outdo our best engineering; nothing that complex comes from chance.",
+"<b>Pearls on a thread</b> (7.7): we infer the unseen thread from the necklace, and the unseen Lord from creation.",
+"How He manages everything unseen: He is the taste of water, the light of the sun and moon (7.8–11), and He supports the universe with one fragment of Himself (10.42).",
+"<b>Bhagavan</b> (Parashara Muni): one who has all <b>six opulences</b> in full and at the same time: wealth, strength, fame, beauty, knowledge, renunciation. It’s a foolproof test against impostors, since no one else can show all six fully. ‘God can’t be defined’ is dangerous because then anyone can claim to be God.",
+"<b>Evidence that Krishna is Bhagavan</b>: Vyasa’s ‘Sri Bhagavan uvaca’; Krishna’s own statements (7.7, 10.8); Arjuna’s acceptance (10.12–13) quoting Narada, Asita, Devala and Vyasa; Srimad Bhagavatam (‘Krishna is Bhagavan Himself’); Brahma Samhita; acceptance by the acharyas; the universal form; the six opulences shown in His pastimes.",
+"<b>Brahma Samhita</b>: prayers spoken by Lord Brahma. Chapter 5 glorifies Govinda (Krishna) as the supreme controller and cause of all causes.",
+"‘He’ for God is not gender bias: God is the supreme enjoyer (purusha), and all living entities, male or female, are the enjoyed (prakriti).",
+"<b>Why God isn’t obviously visible</b>: He covers Himself with yoga-maya from those who don’t want Him (7.25) and respects their free will, like a king in disguise who appears only to those who seek him.",
+"<b>Paramatma</b> accompanies the jiva as a friend in the heart: witness, permitter and guide; He gives remembrance, knowledge and forgetfulness (15.15); He directs our wanderings on the body-machine according to karma (18.61), and waits for us to turn to Him. Two birds in one tree: one eats, one watches.",
+"<b>Forgetfulness is mercy</b>: we aren’t haunted by past lives’ misdeeds and pain; we forget dreams on waking.",
+"<b>Yantra parallels</b>: a machine is made by someone else; the operator only uses it; it runs on fuel, wears out and is replaced; the machine is not the operator."]],
+["Avatar",[
+"He is unborn and His body is transcendental; He comes by His own will, not by karma (4.6). Like a <b>king visiting a jail</b>: he is there, but not as a prisoner.",
+"When: whenever dharma declines and irreligion rises (4.7).",
+"Why (4.8): to protect the pious, destroy the miscreants and re-establish dharma.",
+"Why personally? He could kill demons through His agents. The two main reasons He comes Himself are to <b>give pleasure to His devotees</b> through His pastimes and to <b>re-establish the lost knowledge</b>.",
+"Knowing His birth and activities as transcendental brings liberation (4.9). Fools mock His human-like form (9.11).",
+"<b>Avatar vs vibhuti</b>: an avatar is God Himself; a vibhuti is only a spark of His splendour (10.41). Don’t mistake a powerful or beautiful thing for God.",
+"‘Krishna is Bhagavan only because of His mystic powers on the battlefield’ is false: the evidence is scripture, the acharyas, and the six opulences."]],
+["Three levels of God realisation",[
+"<b>Brahman</b>: the impersonal, all-pervading effulgence (the sat feature). <b>Paramatma</b>: the localised Supersoul in every heart and atom (sat-cit). <b>Bhagavan</b>: the Supreme Person (sat-cit-ananda), the basis of Brahman (14.27).",
+"Analogies: <b>seeing a mountain from different distances</b> (a cloud, then a green hill, then trees, people, houses); the <b>sun</b>: sunshine (Brahman), sun-disk (Paramatma), the sun-god himself (Bhagavan). The localised feature: one sun reflected in countless pots of water.",
+"<b>Ch 12</b>: Arjuna asks which is better, personal or impersonal. Krishna: those fixed on His personal form with faith are the most perfect (12.2). The impersonal path is troublesome for embodied beings (12.5), while for devotees He is the swift deliverer (12.6–7).",
+"Two classes of transcendentalists at the start of Ch 12: worshippers of the unmanifest (impersonalists) and devotees. The devotees are superior.",
+"<b>Jiva and God never merge</b>. References: 2.12 (always individuals), 15.7 (eternal parts), 4.35 (all beings are ‘Mine’), 18.65 (you will come to Me), 9.25 (live with Me), 14.2 (attain My nature, not lose identity)."]],
+["Demigods, planets and time",[
+"<b>Who they are</b>: powerful jivas appointed by the Lord to manage the universe (sun-god, Indra, Varuna…). Brahma is jiva-tattva, an empowered living entity.",
+"<b>Not eternal</b>: they are called ‘amar’ only because their lives are enormously long by our standards. Brahma lives about 311 trillion years, but he too dies.",
+"<b>Brahma’s time</b>: 1 day = 1000 catur-yugas (about 4.32 billion years), and the night is as long (8.17). He lives 100 such years. Each set of demigods (Indra, etc.) rules for one <b>manvantara</b> of about 71 catur-yugas, and there are 14 Manus in a day of Brahma.",
+"End of Brahma’s day: partial dissolution of the lower planets. End of Brahma’s life: total dissolution; everything is withdrawn into the Lord (Maha-Vishnu).",
+"<b>Time relativity</b>: time runs differently on different planets (a day on higher planets is like a year or more on earth). <b>Dimensionality</b>: higher planets have more dimensions and subtler bodies, so even if we visited, our senses could not perceive much there (just as an ant can’t perceive our world).",
+"Satyaloka (Brahmaloka) is presided over by Brahma. Mahar, jana and tapa lokas lie above svarga and are inhabited by great sages; svarga is for enjoying pious credits.",
+"<b>Demigods vs God</b>: demigods are jivas, God is the source; their posts and powers are temporary and delegated, His are His own; they give only temporary material benefits, He gives liberation; worshipping them takes you to them, worshipping Him takes you to Him (9.25).",
+"Why demigod worship can’t satisfy the heart: we are not part and parcel of the demigods. Watering the root (Krishna) nourishes all the branches.",
+"<b>‘All paths lead to the same goal’</b>: refuted by 9.25 and 7.20. Different worship gives different destinations, and heaven is temporary (9.21, 8.16).",
+"‘The goal of the Vedas is svarga’ is false: 2.42–43 criticises those attached to flowery heavenly promises; 2.46 says the real purpose is to know Krishna.",
+"<b>Big bang?</b> The Gita says creation comes from Krishna (10.8), the material energy is impregnated by Him (14.3–4), and it unfolds and dissolves in cycles with Brahma’s days (8.18–19), so it is not a one-time accident without a cause."]],
+["Karma",[
+"<b>Definition</b> (8.3): action that develops material bodies, i.e. any action that leads to future bodies or bondage.",
+"<b>Three kinds</b> (4.17): <b>sakarma</b> (pious work, punya, which brings good reactions such as heaven or a good birth but still binds); <b>vikarma</b> (forbidden, sinful work, papa, which brings suffering); <b>akarma</b> (work done for Krishna, which brings no reaction and frees one). Only akarma is recommended.",
+"<b>Dry stool vs wet stool</b>: sakarma and vikarma are both stool; one is less messy, but both are impure. Neither frees you, because both cause rebirth.",
+"<b>Reactions</b>: <b>prarabdha</b> = reactions already fructifying now; <b>aprarabdha</b> = stored reactions not yet fructifying; <b>kuta</b> = reactions about to become seeds; <b>bija</b> = seeds (desires) from which new karma sprouts.",
+"Sakarma and vikarma <b>don’t cancel each other</b>; both must be experienced. Stored reactions can be burnt by the fire of knowledge and devotional service (akarma).",
+"‘I’m fine just doing sakarma’: the problem is that it still binds you to birth and death, and heaven ends when the credit runs out (9.21).",
+"<b>Karma is God’s compassion</b>: without it ‘might is right’. It treats everyone equally, gives corrective lessons, and gradually turns the soul back to God.",
+"Animals act by nature, without free choice, so a tiger killing a deer does not incur karma as a human would; humans, with free will, are responsible.",
+"<b>Akarma / karma yoga conditions</b>: (1) it is your prescribed duty, (2) done for Krishna’s pleasure (as yajna, 3.9), (3) without attachment to results (2.47), (4) with knowledge of the self and God, under guidance of scripture and guru.",
+"<b>Non-doership</b>: the soul bewildered by false ego thinks it is the doer (3.27). There are five factors of action: body, doer, senses, endeavour and the Supersoul (18.14). Scientifically: we can’t even digest food or beat our heart by our own will.",
+"<b>Core science of akarma</b>: action done for the Supreme has no selfish cause, so it has no effect that binds you, just as a roasted seed doesn’t sprout.",
+"<b>Responsibility</b>: even though the modes push us, we are responsible because the choice to turn to God or not is ours.",
+"<b>Capital punishment</b> in the Vedic system was for murderers: it frees the criminal from suffering that sin in a future life and protects society by deterring others."]],
+["Modes of material nature (Ch 14, 17, 18)",[
+"<b>Guna</b> also means rope: the modes bind the soul. Degree of conditioning, least to most: vasudeva (pure goodness, transcendental) < sattva < rajas < tamas.",
+"<b>13.22</b>: the living entity ‘enjoys’ the modes, and his association with them decides his next body among the species.",
+"<b>Goodness</b>: illuminating, free from sinful reactions, but binds by attachment to happiness and knowledge. <b>Passion</b>: unlimited desires and longings, binds to fruitive work. <b>Ignorance</b>: delusion, madness, laziness, sleep.",
+"‘All the gates of the body are lit by knowledge’ (14.11): the senses are used to see things as they are and to learn, not merely to enjoy.",
+"<b>Destination after death</b>: goodness → higher planets of the sages; passion → among fruitive workers on earth; ignorance → the animal kingdom or hellish worlds (14.14–15, 14.18).",
+"<b>Results</b>: goodness → knowledge; passion → greed and misery; ignorance → foolishness and illusion (14.16–17).",
+"<b>How to cultivate a mode</b>: mainly by <b>association</b> and <b>food</b>. The most important practice for goodness is <b>regulation</b> in eating, sleeping, recreation and work (6.17), together with hearing from the right sources.",
+"<b>How to get free</b>: we can’t beat the modes by our own effort (7.14); unfailing devotional service takes us beyond them (14.26). We need the help of Krishna or His representative.",
+"<b>Convictions about the Vedas</b>: the person in goodness is clear because he understands; the person in ignorance is ‘clear’ out of blind, obstinate fanaticism.",
+"<b>Modes and karma</b>: the mode we are in pushes us to act; our actions produce karma; karma and our mode at death give the next body in a mode. A cycle.",
+"<b>Five horses and chariot</b> (Katha Upanishad): chariot = body, horses = senses, reins = mind, driver = intelligence, passenger = soul. If intelligence is weak, the horses run wild.",
+"<b>Stalin’s rule</b>: passion and ignorance: atheism, violence, mass killing, exploitation and fear.",
+"See the full comparison table in the Cram sheet (food, sacrifice, austerity, charity, happiness, renunciation)."]],
+["Divine and demoniac natures (Ch 16)",[
+"16.1–3: 26 divine qualities, starting with <b>fearlessness</b>.",
+"16.4: demoniac qualities: <b>pride</b> (dambha, listed first because pride is the root that rejects all authority), arrogance, conceit, anger, harshness, ignorance.",
+"16.5: ‘Don’t worry, Arjuna, you are born with divine qualities’: reassurance that duty done under Krishna’s guidance is divine, not demoniac.",
+"<b>Demoniac view of creation</b>: the world is unreal, has no foundation and no God, and is produced only by lust (16.8).",
+"<b>Prime necessity of civilization</b> (demoniac view): sense gratification, which leads to endless anxiety, exploitation and illegal ways of getting money (16.11–12).",
+"<b>How they see themselves</b>: as lord, enjoyer, perfect, powerful and happy (16.13–15). <b>Attitude to God</b>: envy and blasphemy (16.18).",
+"<b>Their sacrifices</b>: for show and prestige, in name only, without rules (16.17).",
+"<b>Three gates to hell</b>: lust, anger, greed (16.21).",
+"<b>How to know your duty</b>: from scripture (16.24). One who ignores scripture and acts on whim gets neither perfection, happiness nor the supreme goal (16.23). Disregarding scripture is itself demoniac.",
+"Practical lesson: we all have some of these qualities. Don’t despair; start following scripture under guidance, even in small ways."]],
+["Varna and ashrama",[
+"Krishna created the four varnas according to <b>guna and karma</b>, quality and work (4.13), not birth.",
+"<b>Brahmana</b>: peacefulness, self-control, austerity, purity, tolerance, honesty, knowledge, wisdom, religiousness (18.42). <b>Kshatriya</b>: heroism, power, determination, resourcefulness, courage, generosity, leadership (18.43). <b>Vaishya</b>: farming, cow protection, trade. <b>Shudra</b>: labour and service (18.44).",
+"It is scientific and unavoidable: every society naturally has thinkers and teachers, administrators and protectors, producers and traders, and workers, like the head, arms, belly and legs of one body.",
+"Distortion today: birth-based caste and discrimination, which the Gita does not support. Without the proper system, the wrong people end up in the wrong roles (e.g. people of a passionate or ignorant nature leading) and society suffers.",
+"Four ashramas: brahmachari (student), grihastha (householder), vanaprastha (retired), sannyasa (renounced).",
+"Anyone can reach perfection by worshipping the Lord through his own work (18.45–46)."]],
+["Vibhuti, universal form and time",[
+"Ch 10: Krishna is the source of everything (10.8). Arjuna accepts Him and cites the sages (10.12–13), then asks about His opulences (10.17–18).",
+"Vibhutis (10.19–40) are a mere indication; all glory is a spark of His splendour (10.41); He supports the universe with one fragment (10.42). A vibhuti must not be mistaken for God.",
+"<b>Why Arjuna asked to see the universal form</b>: to see how Krishna pervades the cosmos, and to set a standard for the future, so anyone claiming to be God can be asked to show it.",
+"Arjuna saw it with divine eyes (11.8). <b>His response</b>: wonder, hair standing on end, folded hands and prayers; then fear, asking forgiveness for having treated Krishna casually as a friend, and asking to see His four-armed and then two-armed form again.",
+"<b>Not the only viewer</b>: Sanjaya, by Vyasa’s mercy, also saw it (18.77).",
+"<b>11.32</b>: ‘Time I am, the destroyer of the worlds’. Everyone will die anyway; be My instrument (11.33).",
+"Practical message: a test for impostors who pose as God."]],
+["Yoga",[
+"<b>Yoga</b> = linking the soul with the Supreme. Equanimity in duty is yoga (2.48); yoga is the art of all work (2.50). First taught to Vivasvan (4.1).",
+"<b>Why the real meaning was lost</b>: the break in parampara (4.2), and yoga being reduced to physical exercise and commerce. Today’s ‘yoga’ = asana and pranayama, the lower rungs of ashtanga.",
+"<b>The yoga ladder</b>: karma yoga → jnana yoga → dhyana (ashtanga) yoga → bhakti yoga. Chapters: karma yoga, mainly Ch 3 (also 2, 5); jnana yoga, mainly Ch 4; dhyana yoga, Ch 6; bhakti yoga, Ch 12 (and Ch 7–12, especially 9).",
+"Why describe the lower steps? People are at different levels; each step leads to the next, and the top is bhakti (6.47).",
+"<b>Karmi</b> works for his own sense pleasure. <b>Karma-kandi</b> does Vedic rituals for material results: better than a karmi because he follows scripture and is regulated, but <b>not on the yoga ladder</b> because he doesn’t aim to link with God. <b>Karma yogi</b> offers his work to God.",
+"<b>Karma kanda</b>: pros are regulation and pious results; cons are that results are temporary and it is still bondage. It doesn’t work now (Kali yuga) because there are no qualified priests, mantras can’t be chanted precisely, and there aren’t the resources.",
+"<b>Can’t jump to jnana without karma yoga</b>: the heart must first be purified by dutiful action; giving up work too soon leads to idleness or hypocrisy (Ch 3: you can’t even maintain the body without work, 3.8).",
+"<b>Tests</b>: karma yoga is perfected when one is detached from results and equal in success and failure; jnana yoga when one sees all beings equally (5.18) and finally surrenders to Krishna.",
+"<b>Jnana yoga (Ch 4)</b> opens with the parampara (4.1–3): knowledge must be received from authority. It covers the avatar’s nature, karma / akarma / vikarma, kinds of sacrifice, approaching a guru (4.34) and the fire of knowledge.",
+"Why the soul’s science is needed for karma yoga: only one who knows he is not the body can work without bodily selfish motives.",
+"<b>Ashtanga</b>: yama, niyama, asana, pranayama, pratyahara (withdrawing the senses), dharana, dhyana, samadhi. <b>Samadhi</b> = the mind fully absorbed in the Supreme, not a void trance. <b>Object of meditation</b>: Vishnu / the Paramatma in the heart, not ‘nothing’, ‘zero’ or ‘light’.",
+"<b>Arjuna’s response</b> to ashtanga (6.33–34): the mind is restless, so this is impractical for me. The lesson: not practical in this age. Krishna then declares bhakti highest (6.47) and from Ch 7 talks about Himself and devotion.",
+"<b>Unsuccessful yogi</b>: born in a pious or wealthy family or a family of wise transcendentalists, and resumes his progress. Nothing is lost.",
+"<b>Bhakti</b>: engaging all the senses in the Lord’s service. Its <b>3 most important limbs</b> are hearing (shravanam), chanting / glorifying (kirtanam) and remembering (smaranam). Hearing comes first and is most important, because it leads to the other two.",
+"<b>Prerequisite for bhakti</b>: faith and the association / guidance of a pure devotee. <b>Precaution</b>: bhakti done without following scripture becomes a disturbance. Common misapplications: mixing in sentiment, commercial ‘bhakti’, ignoring scripture, seeing God as an order-supplier, imitation.",
+"Why people avoid bhakti despite its simplicity: material attachment, envy of God, and lack of good association.",
+"<b>TV serials</b> like the Mahabharata entertain, but they aren’t heard from a bona fide source and are fictionalised: milk touched by a serpent."]],
+["Death and the next life",[
+"<b>8.6</b>: whatever one remembers at death, that state one attains. Our thoughts at death come from what we absorbed in throughout life.",
+"At death: great pain and helplessness; the subtle body carries the soul on; one’s consciousness at that moment decides the next body.",
+"Daily parallel: what we think about all day shows up in our dreams at night.",
+"<b>Bharata Maharaja</b>: a great king who renounced everything, but became attached to a deer, thought of it at death and was born a deer. His being an advanced soul makes the point: even great souls can fall through attachment, so ordinary people must be more careful.",
+"Krishna’s recommendation (8.7): always remember Me and do your duty. The core practice for going to the spiritual world is constant remembrance through hearing and chanting.",
+"One who goes to Krishna’s abode never returns (8.15–16, 15.6)."]],
+["Chapter 18: the conclusion",[
+"Renunciation in the three modes (18.7–9): never give up prescribed duty.",
+"<b>Summary</b>: Krishna says He has given the most confidential knowledge; deliberate on it fully and then do as you wish (18.63). He only guides; we must choose and apply it.",
+"<b>Two conclusive verses</b>: 18.65 (always think of Me, become My devotee…) and 18.66 (abandon all varieties of religion and surrender unto Me…).",
+"<b>Who must not be taught</b> (18.67): those who are not austere, not devoted, not engaged in devotional service, or envious of Krishna.",
+"<b>18.72</b>: Krishna checks whether Arjuna has understood. <b>18.73</b>: Arjuna: illusion gone, memory regained by Your mercy (prasada), firm and ready to act. He calls Krishna <b>Achyuta</b>, the infallible one.",
+"<b>Three main hearers</b>: Arjuna (doubts cleared, acts), Sanjaya (ecstatic, rejoicing again and again), Dhritarashtra (no effect at all).",
+"<b>Last verse</b> (18.78), Sanjaya to Dhritarashtra: where Krishna and Arjuna are, there is victory, opulence, power and morality. The message: don’t expect victory for your sons.",
+"Practical messages from the theory: the world is a miserable, temporary place, so get out; the universal form tests impostors; the modes are hard to overcome, so take shelter of a transcendental person; karma means we can’t act whimsically; for demoniac qualities, start obeying scripture in small steps."]],
+["Analogies used in class",[
+"<b>Watering the root of a tree</b>: serving God satisfies all beings, as watering the root nourishes the branches and leaves.",
+"<b>Milk touched by a serpent’s lips</b>: the Gita from an unqualified speaker becomes poison.",
+"<b>Drowning man can’t save others</b>: don’t teach before mastering the subject and being authorised.",
+"<b>Leaf and tree</b>: the jiva is part of God, and healthy only when connected to and serving the whole.",
+"<b>Pearls on a thread</b>: we infer the unseen God from creation (7.7).",
+"<b>Seeing a mountain from different distances</b>: Brahman, Paramatma, Bhagavan.",
+"<b>Sun and pots of water</b>: one Paramatma reflected in every heart.",
+"<b>King visiting a jail</b>: the avatar comes freely, not as a prisoner of karma.",
+"<b>City and jail</b>: city = spiritual world; jail = material world; breaking the law = desiring to enjoy independently of God; prisoner = conditioned soul. Lesson: the material world is corrective; go back home.",
+"<b>Milking the cow</b> (Gita-mahatmya, attributed to Shankaracharya): cow = Upanishads, calf = Arjuna, milkman = Krishna, milk = the Gita, drinkers = the intelligent. Lesson: the Gita is the essence of the Vedas.",
+"<b>Changing clothes</b> (2.22) and <b>boyhood → youth → old age</b> (2.13): transmigration.",
+"<b>Car scratch / video game</b>: pain and pleasure come from bodily identification.",
+"<b>Two birds in one tree</b>: jiva and Paramatma.",
+"<b>Machine (yantra)</b>: the body as a vehicle given by the Lord (18.61).",
+"<b>Five horses and chariot</b>: body, senses, mind, intelligence, soul.",
+"<b>Tortoise</b>: withdrawing the senses (2.58).",
+"<b>Small well and reservoir</b>: knowing Krishna fulfils every Vedic purpose (2.46).",
+"<b>Dry stool and wet stool</b>: sakarma and vikarma are both impure.",
+"<b>Potent seed and fertile land</b>: Krishna is the seed-giving father who impregnates material nature, the womb (14.3–4).",
+"<b>Blind men and the elephant</b>; <b>smash sparrows</b>: limits of sense perception."]]
+];
+
+/* MCQ bank: [topic, question, options, answer index, explanation] */
+const Q=[
+["basics","Literal meaning of ‘Bhagavad Gita’?",["Song of God","Book of war","Path of renunciation","Story of Arjuna"],0,"Gita = song; Bhagavan = God. Its deeper meaning is the science of our relationship with the Supreme."],
+["basics","The five subject matters of the Gita are:",["Ishvara, jiva, prakriti, kala, karma","Dharma, artha, kama, moksha, bhakti","Brahman, Paramatma, Bhagavan, jiva, maya","Karma, jnana, dhyana, bhakti, sannyasa"],0,"God, living entity, material nature, time and action."],
+["basics","Which is evidence that the Gita does NOT ask us to give up our responsibilities?",["BG 3.8: work is better than not working","BG 2.20: the soul is never born","BG 7.7: pearls on a thread","BG 15.6: the self-luminous abode"],0,"Also 18.7, 8.7, 2.47, and Arjuna actually fights."],
+["basics","Why is the setting of the Gita a battlefield significant for us?",["If Arjuna could hear it as war began, we have no excuse to put it off","War is the best place for meditation","It shows the Gita is only for kshatriyas","Krishna wanted to scare Arjuna"],0,"It’s a practical book for a crisis, not for retreating to the Himalayas."],
+["pramana","Through which pramana is the knowledge of the Gita received?",["Shabda","Pratyaksha","Anumana","Upamana"],0,"Hearing from an authorised source; the other two suffer from the four defects."],
+["pramana","Which is NOT one of the four defects of conditioned souls?",["Forgetting past lives","Making mistakes (bhrama)","Cheating propensity (vipralipsa)","Imperfect senses (karanapatava)"],0,"The four are bhrama, pramada (illusion), vipralipsa and karanapatava."],
+["pramana","China’s ‘smash sparrows’ campaign mainly shows the danger of:",["Relying on limited sense perception","Hearing from scripture","Too much austerity","Demigod worship"],0,"Sparrows were seen eating grain, but they also ate the pests; killing them led to famine."],
+["pramana","The blind men touching the elephant illustrate:",["Pratyaksha gives only partial knowledge","Anumana is perfect","The soul is invisible","Animals are conscious"],0,"Each one’s conclusion is limited by his own perception."],
+["pramana","‘Apaurusheya’ for the Vedas means:",["Not man-made, so beyond the four defects","Very ancient","Written in Sanskrit","Written by Vyasa alone"],0,"‘Vyasa created the Vedic knowledge’ is false: he compiled and divided it."],
+["teacher","The PRIMARY qualification of a bona fide teacher:",["Belonging to a bona fide disciplic succession","A PhD in Sanskrit","Performing miracles","Having many followers"],0,"It guarantees the knowledge is received from Krishna, not manufactured."],
+["teacher","‘Acharya’ means:",["One who teaches by his own example","One who charges fees","One who lives in the Himalayas","One who writes books"],0,"He practises what he teaches."],
+["teacher","The three-point check for spiritual knowledge is:",["Guru, sadhu, shastra","Pratyaksha, anumana, shabda","Body, mind, soul","Sattva, rajas, tamas"],0,"Teacher, previous saints and scripture must agree."],
+["teacher","The four sampradayas descend from:",["Brahma, Lakshmi, Shiva and the four Kumaras","Vyasa, Shuka, Narada, Brahma","Rama, Krishna, Shiva, Vishnu","Manu, Ikshvaku, Vivasvan, Janaka"],0,"Brahma, Sri, Rudra and Kumara sampradayas."],
+["teacher","According to BG 4.1, Krishna first taught this science to:",["Vivasvan, the sun-god","Manu","Ikshvaku","Narada"],0,"Vivasvan → Manu → Ikshvaku."],
+["teacher","‘Milk touched by the lips of a serpent’ refers to:",["The Gita explained by an unqualified speaker","Poisonous food","Demigod worship","The modes of ignorance"],0,"It harms the hearer instead of helping."],
+["teacher","Can a spiritual teacher charge money for teaching the Gita?",["Never","Only a small amount","Yes, if the student is rich","Only for printed notes"],0,"The scriptures forbid it."],
+["teacher","Arjuna quoting ‘I have heard by disciplic succession…’ (1.43) shows:",["He accepts knowledge by hearing from authority","He is speculating","He distrusts the Vedas","He has seen hell"],0,"Shabda via parampara."],
+["student","In BG 4.34, which quality counters stubbornness?",["Pranipata (submission)","Pariprasna (inquiry)","Seva (service)","Tapasya"],0,"Inquiry counters ignorance; service counters whimsical speculation."],
+["student","Which quality is enough for a student to begin?",["Honesty with the teacher","Complete freedom from vices","Scholarship","Celibacy"],0,"The teacher can train the student in the rest."],
+["student","The most important service a student gives the teacher:",["Hearing attentively","Paying fees","Cooking for him","Bringing new students"],0,"It pleases the teacher most."],
+["basics","Activities common to humans and animals:",["Eating, sleeping, defending, mating","Eating, reading, praying, mating","Sleeping, thinking, defending, inquiring","Eating, working, singing, sleeping"],0,"Only humans can ask ‘what is my dharma?’"],
+["basics","The four limbs of dharma:",["Truthfulness, austerity, cleanliness, mercy","Wealth, fame, strength, beauty","Birth, death, old age, disease","Hearing, chanting, remembering, serving"],0,"Satya, tapa, shaucha, daya."],
+["basics","The four real problems of conditioned life:",["Birth, death, old age, disease","Poverty, hunger, war, crime","Lust, anger, greed, pride","Ignorance, passion, goodness, time"],0,"Janma, mrityu, jara, vyadhi."],
+["basics","A mosquito bite is which kind of klesha?",["Adhibhautika (from other beings)","Adhyatmika (from body and mind)","Adhidaivika (from nature)","None"],0,"Earthquakes and floods are adhidaivika; fever and anxiety are adhyatmika."],
+["ch1","Krishna’s only words in Chapter 1 are:",["“Partha, behold the Kurus assembled here”","“I shall not fight”","“Abandon all religions”","“Time I am”"],0,"BG 1.25."],
+["ch1","Who blew his conchshell first?",["Bhishma","Krishna","Arjuna","Duryodhana"],0,"To cheer up Duryodhana (1.12)."],
+["ch1","Arjuna’s conch is:",["Devadatta","Panchajanya","Paundra","Anantavijaya"],0,"Krishna: Panchajanya; Bhima: Paundra; Yudhishthira: Anantavijaya."],
+["ch1","Which was NOT a sign of victory for the Pandavas?",["Bhishma’s lion-like conch","Hanuman on Arjuna’s flag","The chariot given by Agni","Krishna on their side"],0,"Bhishma was on the Kaurava side."],
+["ch1","Dhrishtadyumna, mentioned by Duryodhana to Drona, was:",["Drupada’s son and Drona’s disciple, destined to kill Drona","Duryodhana’s brother","Krishna’s son","Bhishma’s charioteer"],0,"A taunt about Drona’s leniency."],
+["ch1","When Duryodhana and Arjuna asked Krishna for help, Arjuna chose:",["Krishna alone, unarmed","Krishna’s army","Balarama","Neither"],0,"A devotee chooses the Lord over material power."],
+["ch1","Arjuna’s fifth reason for not fighting was:",["Indecision","Fear of death","Lack of weapons","A curse"],0,"The others: compassion, fear of sin, no happiness, destruction of family traditions."],
+["ch1","Killing which kind of people brings no sin, by Vedic law?",["The six kinds of aggressors","Any enemy","Elders","No one"],0,"One who poisons, sets fire, attacks with weapons, plunders wealth, occupies land or kidnaps your wife."],
+["ch1","Why did Krishna stay silent while Arjuna lamented?",["Instruction works only once the student submits","He didn’t know the answer","He was angry","He wanted Arjuna to run away"],0,"In 2.7 Arjuna becomes a disciple, and then Krishna teaches."],
+["ch1","In which verse does Arjuna say ‘I am Your disciple, a soul surrendered unto You’?",["2.7","2.11","4.34","18.66"],0,"Friend becomes disciple."],
+["ch1","‘Karpanya’ in BG 2.7 means:",["Miserly weakness","Compassion","Courage","Anger"],0,"A kripana has the human form but doesn’t use it to solve life’s problems."],
+["ch1","Sreyas vs preyas:",["Ultimate good vs immediately pleasant","Pleasant vs painful","Heaven vs hell","Duty vs desire"],0,"A brahmana chooses sreyas."],
+["ch1","Why does Krishna start with the soul when Arjuna asked about fighting?",["All of Arjuna’s reasons rest on the bodily conception","To change the topic","Because Arjuna asked about the soul","To show off"],0,"Unless you know who you are, you can’t know your duty."],
+["soul","BG 2.12 establishes the soul’s:",["Individuality and eternality","Size","Location in the heart","Relationship with demigods"],0,"‘Never was there a time when I did not exist, nor you…’"],
+["soul","The analogy in BG 2.13 is:",["Boyhood to youth to old age","Changing clothes","Two birds in a tree","A tortoise"],0,"2.22 is the changing-clothes analogy."],
+["soul","Size of the soul according to scripture:",["1/10,000th of the tip of a hair","Same size as the body","Infinite","Size of the thumb"],0,"Shvetashvatara Upanishad."],
+["soul","Where is the soul situated in the body?",["In the region of the heart","In the brain","Between the eyebrows","Everywhere equally"],0,"Its consciousness spreads throughout the body."],
+["soul","‘Sat-cit-ananda’ means:",["Eternity, knowledge, bliss","Truth, consciousness, peace","Existence, mind, love","Soul, body, God"],0,"The nature of both God and the soul."],
+["soul","The subtle body consists of:",["Mind, intelligence, false ego","Earth, water, fire","Senses, prana, blood","Sattva, rajas, tamas"],0,"Mind thinks, feels and wills; intelligence decides; false ego identifies with the body."],
+["soul","Most subtle of the gross elements:",["Ether","Air","Fire","Water"],0,"Earth < water < fire < air < ether."],
+["soul","According to BG 7.27, the living entity comes to the material world because of:",["Desire and envy (iccha, dvesha)","Bad luck","A curse of the demigods","God’s anger"],0,"Desire to enjoy independently of Krishna, and envy of Him."],
+["soul","Why doesn’t God force us to stay in the spiritual world?",["Free will: love can’t be forced","He can’t","He wants us to suffer","Space is limited"],0,"The key words are free will / love."],
+["soul","Everyday proof that the soul can see and hear without the gross senses:",["Dreams","Eyeglasses","Hearing aids","Photographs"],0,"In dreams we see and hear with our eyes and ears shut."],
+["soul","BG 15.7 says living entities are:",["God’s eternal fragmental parts","Illusions","Products of matter","Equal to God in every way"],0,"Same quality, tiny quantity, eternally individual."],
+["soul","Does the soul merge into God at liberation?",["No, it keeps its individuality","Yes","Only impersonalists’ souls do","Only after Brahma’s life"],0,"2.12 and 15.7."],
+["soul","A blue whale’s soul compared with a virus’s:",["The same size; only the body-machine differs","Bigger","Smaller","Whales have no soul"],0,"See 18.61, the yantra."],
+["ishwara","Parashara Muni defines Bhagavan as possessing in full all six opulences. Which is NOT one of them?",["Mystic power","Wealth","Renunciation","Beauty"],0,"Wealth, strength, fame, beauty, knowledge, renunciation."],
+["ishwara","The analogy in BG 7.7:",["Pearls strung on a thread","Sun and its rays","A tree and its root","A machine"],0,"We infer the thread from the necklace."],
+["ishwara","BG 15.15: from Krishna in the heart come:",["Remembrance, knowledge and forgetfulness","Lust, anger and greed","Birth, death and old age","Hearing, chanting and remembering"],0,"Forgetfulness too is His mercy."],
+["ishwara","In BG 18.61, ‘yantra’ refers to:",["The body, a machine made of material energy","A mystical diagram","The chariot","The universe"],0,"The Lord directs the jivas seated on these machines."],
+["ishwara","Arjuna mentions Narada, Asita, Devala and Vyasa (10.13) to show:",["He accepts Krishna on the authority of the parampara","They were present at Kurukshetra","They were his teachers","They wrote the Gita"],0,"Not just on the basis of friendship."],
+["ishwara","Why doesn’t God make Himself plainly visible to everyone?",["He covers Himself with yoga-maya from those who don’t want Him (7.25)","He isn’t real","He’s too far away","Only the demigods can see"],0,"He respects free will."],
+["avatar","The main reason Krishna descends personally, though His agents could kill the demons:",["To please His devotees through His pastimes","To fight wars","To receive worship","To create the universe"],0,"And to re-establish lost knowledge."],
+["avatar","‘King visiting a jail’ illustrates:",["The avatar comes freely, not by karma","God punishes sinners","The soul is a prisoner forever","Demigods rule like kings"],0,"BG 4.6."],
+["avatar","Avatar vs vibhuti:",["An avatar is God Himself; a vibhuti is a spark of His splendour","They are the same","A vibhuti is higher","An avatar is a demigod"],0,"10.41."],
+["realisation","The three features of the Absolute Truth, from least to fullest realisation:",["Brahman, Paramatma, Bhagavan","Bhagavan, Paramatma, Brahman","Paramatma, Brahman, Bhagavan","Jiva, Brahman, Paramatma"],0,"Like seeing a mountain from far, nearer and up close."],
+["realisation","In Ch 12 Krishna says the most perfect are:",["Those fixed on His personal form with faith","Impersonalists","Ashtanga yogis","Karma-kandis"],0,"12.2. The impersonal path is troublesome (12.5)."],
+["demigods","Brahma is:",["Jiva-tattva (an empowered living entity)","Vishnu-tattva","Shakti-tattva","Eternal"],0,"Brahma also dies at the end of his lifetime."],
+["demigods","One day of Brahma equals:",["1000 catur-yugas","100 years","1 manvantara","1 catur-yuga"],0,"BG 8.17, about 4.32 billion years."],
+["demigods","Each set of demigods (e.g. Indra) rules for:",["One manvantara (about 71 catur-yugas)","One day of Brahma","Forever","100 years"],0,"There are 14 Manus in one day of Brahma."],
+["demigods","According to BG 9.25, worshippers of demigods go to:",["The demigods","Krishna","Brahman","The same goal as everyone"],0,"This refutes ‘all paths lead to the same goal’."],
+["demigods","What happens when the pious credit of a person in heaven runs out?",["He returns to earth (9.21)","He is liberated","He becomes a demigod forever","He merges into Brahman"],0,"Heaven is temporary."],
+["demigods","Demigods are called ‘amar’ (immortal) because:",["Their lives are extremely long compared with ours","They never die","They drink nectar daily","They are God"],0,"They are long-lived, not eternal."],
+["karma","Karma is defined (BG 8.3) as:",["Action that develops material bodies","Any movement","Destiny","Worship"],0,"Action that binds to future bodies."],
+["karma","The three kinds of action in BG 4.17:",["Karma, vikarma, akarma","Sattva, rajas, tamas","Prarabdha, aprarabdha, bija","Jnana, dhyana, bhakti"],0,"Pious (sakarma), sinful, and free of reaction."],
+["karma","Which kind of action brings no reaction?",["Akarma: work done for Krishna","Sakarma","Vikarma","Karma-kanda"],0,"Recommended by the Gita."],
+["karma","Do pious and sinful reactions cancel each other?",["No, both must be experienced","Yes","Only in Kali yuga","Only for brahmanas"],0,"Akarma and knowledge burn stored reactions."],
+["karma","Prarabdha karma is:",["Reactions fructifying now","Seeds of desire","Reactions stored for later","Future good luck"],0,"Aprarabdha = stored; bija = seeds."],
+["karma","Sakarma and vikarma are compared to:",["Dry stool and wet stool","Gold and iron","Day and night","Milk and water"],0,"Both are impure; neither frees you."],
+["karma","BG 3.27 says the bewildered soul thinks:",["He is the doer of actions done by the modes","He is God","He has no body","He is the five elements"],0,"Non-doership."],
+["karma","Which is NOT one of the five factors of action (18.14)?",["Destiny written by Brahma","The body","The senses","The Supersoul"],0,"Body, doer, senses, endeavour, Supersoul."],
+["karma","The law of karma is God’s compassion because:",["Without it ‘might is right’; it treats all equally and corrects us","It punishes enemies","It makes us rich","It doesn’t apply to devotees"],0,"It gradually turns the soul back to God."],
+["modes","‘All the gates of the body are illuminated by knowledge’ describes:",["Goodness","Passion","Ignorance","Transcendence"],0,"14.11."],
+["modes","Food cooked more than three hours before eating is in:",["Ignorance","Passion","Goodness","Transcendence"],0,"17.10."],
+["modes","Too bitter, sour, salty, hot and pungent food is dear to those in:",["Passion","Goodness","Ignorance","None"],0,"17.9: it causes distress and disease."],
+["modes","Happiness that is like poison at first and nectar at the end is in:",["Goodness","Passion","Ignorance","All three"],0,"Passion is nectar first, poison at the end."],
+["modes","One who dies in the mode of ignorance is born:",["In the animal kingdom","On the higher planets","Among fruitive workers","In the spiritual world"],0,"14.15."],
+["modes","‘Guna’ also means:",["Rope","Quality only","Light","Food"],0,"The modes bind the soul."],
+["modes","Degree of material covering, least to most:",["Vasudeva < sattva < rajas < tamas","Sattva < vasudeva < rajas < tamas","Tamas < rajas < sattva < vasudeva","Rajas < sattva < tamas < vasudeva"],0,"Vasudeva = pure, transcendental goodness."],
+["modes","The two main ways to cultivate a mode:",["Association and food","Wealth and fame","Sleep and exercise","Chanting and dancing"],0,"Regulation (6.17) is key for goodness."],
+["modes","BG 6.17 recommends regulation in:",["Eating, sleeping, recreation and work","Speaking, reading, writing and praying","Breathing, posture, gaze and diet","Fasting only"],0,"It reduces material pains."],
+["modes","Charity given grudgingly or expecting a return is in:",["Passion","Goodness","Ignorance","Transcendence"],0,"17.21."],
+["modes","Sacrifice with no regard for scripture, no prasadam and no faith is in:",["Ignorance","Passion","Goodness","Transcendence"],0,"17.13."],
+["modes","Giving up prescribed duties out of fear of bodily discomfort is renunciation in:",["Passion","Ignorance","Goodness","Transcendence"],0,"18.8. Out of illusion = ignorance (18.7)."],
+["demoniac","The three gates to hell (16.21):",["Lust, anger, greed","Pride, envy, sloth","Wine, women, gambling","Birth, death, disease"],0,"Every sane person should give them up."],
+["demoniac","The first demoniac quality listed in 16.4:",["Pride (dambha)","Anger","Greed","Lust"],0,"Pride is the root that rejects all authority."],
+["demoniac","One who discards scripture and acts on whim attains (16.23):",["Neither perfection, happiness nor the supreme goal","Heaven","Liberation","Brahman"],0,"16.24: learn duty from scripture."],
+["demoniac","According to the demoniac, the prime necessity of human civilization is:",["Sense gratification","Self-realization","Charity","Knowledge"],0,"The result is endless anxiety (16.11)."],
+["varna","Varna is decided by:",["Guna and karma (quality and work)","Birth","Wealth","Skin colour"],0,"BG 4.13."],
+["universal","In BG 11.32 Krishna says:",["“Time I am, destroyer of the worlds”","“I am the taste of water”","“Abandon all religions”","“Behold the Kurus”"],0,"Kala, one of the five topics."],
+["universal","Besides Arjuna, who else saw the universal form, according to the Gita?",["Sanjaya","Duryodhana","Bhishma","Nobody"],0,"18.77, by Vyasa’s mercy."],
+["universal","A practical use of the universal form:",["To test impostors who claim to be God","To scare enemies","For meditation on light","To count demigods"],0,"Ask them to show it."],
+["yoga","The yoga ladder in order:",["Karma → jnana → dhyana → bhakti","Bhakti → jnana → karma → dhyana","Dhyana → karma → bhakti → jnana","Jnana → karma → bhakti → dhyana"],0,"Bhakti is the top (6.47)."],
+["yoga","Which chapter mainly describes dhyana (ashtanga) yoga?",["6","3","12","15"],0,"Karma yoga: Ch 3; jnana: Ch 4; bhakti: Ch 12."],
+["yoga","Pratyahara means:",["Withdrawing the senses from their objects","Breath control","Posture","Trance"],0,"Like a tortoise (2.58)."],
+["yoga","The object of meditation in yoga, according to the Gita:",["Vishnu / Paramatma in the heart","Nothingness","A point of light","The number zero"],0,"Meditating on the void is not Gita yoga."],
+["yoga","Why is karma-kanda not on the yoga ladder?",["It aims at material results, not linking with God","It is sinful","It is too easy","Krishna invented it"],0,"It’s still better than being a karmi, because it is regulated."],
+["yoga","Arjuna’s response to ashtanga yoga (6.33–34):",["The mind is too restless; it’s impractical for me","He mastered it at once","He asked to see it","He rejected Krishna"],0,"So Krishna then praises bhakti (6.47)."],
+["yoga","The three most important limbs of bhakti:",["Hearing, chanting, remembering","Asana, pranayama, dhyana","Fasting, pilgrimage, charity","Study, debate, writing"],0,"Hearing comes first and is most important."],
+["death","BG 8.6 says that at death one attains:",["Whatever state one remembers when leaving the body","Heaven if rich","A random body","Liberation automatically"],0,"So remember Krishna always (8.7)."],
+["death","Bharata Maharaja was next born as a:",["Deer","King","Brahmana","Demigod"],0,"He was attached to a deer at death."],
+["ch18","BG 18.66 says:",["Abandon all varieties of religion and surrender unto Me","Always think of Me","Fight, Arjuna","Time I am"],0,"18.65 is ‘always think of Me…’."],
+["ch18","Arjuna’s answer in 18.73:",["My illusion is gone, I have regained my memory and will act","I still won’t fight","Show me the universal form again","I will become a sannyasi"],0,"He calls Krishna Achyuta, the infallible."],
+["ch18","The last verse of the Gita (18.78) is spoken by:",["Sanjaya to Dhritarashtra","Krishna to Arjuna","Arjuna to Krishna","Vyasa to Ganesha"],0,"Where Krishna and Arjuna are, there is victory."],
+["ch18","Which hearer of the Gita was not changed at all?",["Dhritarashtra","Arjuna","Sanjaya","None"],0,"He heard everything but stayed attached to his sons."],
+["yoga","BG 2.46 compares the Vedas to:",["A small well vs a great reservoir","A tree and its root","A cow and its milk","A city and a jail"],0,"All purposes are served by knowing Krishna."],
+["analogy","‘Watering the root of a tree’ means:",["Serving God satisfies all beings","Agriculture is important","Demigods are the roots","The soul is like a plant"],0,"All living beings are connected to Krishna."],
+["analogy","In the ‘city and jail’ analogy, breaking the law stands for:",["Desiring to enjoy independently of God","Stealing","Missing class","Eating meat"],0,"The jail is the material world."],
+["analogy","In the ‘milking the cow’ analogy, the calf is:",["Arjuna","Krishna","The Upanishads","Vyasa"],0,"Cow = Upanishads, milkman = Krishna, milk = the Gita."]
+];
+const QT={all:"All topics (mixed)",basics:"Course basics",pramana:"Pramanas & defects",teacher:"Teacher",student:"Student",ch1:"Ch 1 & Arjuna’s surrender",soul:"Soul",ishwara:"Ishwara",avatar:"Avatar",realisation:"Levels of realisation",demigods:"Demigods & time",karma:"Karma",modes:"Modes of nature",demoniac:"Divine & demoniac",varna:"Varna",universal:"Universal form",yoga:"Yoga",death:"Death",ch18:"Chapter 18",analogy:"Analogies"};
+
+/* Short-answer bank: [topic, question, model answer, source] */
+const S=[
+["Basics","Why is the Gita called a science? How is it different from ordinary science?","It is the science of our relationship with God: practised as prescribed, under proper guidance, it gives definite results and is non-sectarian. Unlike lab science, the result depends heavily on the practitioner’s consciousness, so it is very personal.","Comprehensive 2018-19"],
+["Basics","Explain in 20–30 words how the Gita is not a sectarian book.","It deals with universal truths (the soul, God, nature, time, karma) that apply to every living being regardless of religion, nation or body. Its names for God describe qualities (Krishna = all-attractive).","Mid-sems 2021-25"],
+["Basics","Mention two distinct references showing the Gita does not recommend giving up responsibilities.","BG 3.8 (doing prescribed duty is better than not working; you can’t even maintain the body without work); 18.7 (prescribed duty should never be renounced); 8.7 (remember Me and fight). Arjuna himself fought.","Mid-sem 2023-24, Comp 2022-23"],
+["Basics","What are the 5 subject matters of the Gita, and why should one know all five?","Ishvara, jiva, prakriti, kala, karma. Without knowing all five, our approach to the science of relationship with God stays sentimental.","Quiz 1 2019-20"],
+["Basics","Bring out the relationship between the five subject matters.","When the pure jiva, part of Ishvara, wants to enjoy independently of God, it is given a material covering in some mode of prakriti, which leads to karma, all under the influence of kala.","Quiz 2 2018-19"],
+["Pramanas","‘Seeing is believing.’ Comment.","Sense perception is limited and suffers from the four defects (we can’t see atoms, our own back, or the past). Most knowledge, even scientific knowledge, is accepted by hearing from authority. For the Absolute, shabda from a perfect source is the only reliable way.","Mid-sem 2023-24"],
+["Pramanas","Which defect does the ‘smash sparrows’ campaign show, and why?","Limited / imperfect sense perception (and inference built on it). Sparrows were seen eating grain, so they were killed, but no one perceived their role in eating pests; the pests destroyed the crops and millions died in the famine.","Mid-sem 2023-24, 2024-25"],
+["Pramanas","Why did British rule propagate the term ‘Vedic mythology’? How can we tell it is wrong?","Following the Macaulay principle, people must be convinced of their own inferiority before they can be ruled and robbed. Calling the Vedas myth broke the backbone of Indian culture. Counter-evidence: the sheer volume and elegant organisation (the Gita in the middle of the Mahabharata), consistency, and the exemplary lives of followers: a tree is known by its fruits.","Mid-sem 2019-20, 2024-25"],
+["Teacher","Why is belonging to a disciplic succession the primary qualification of a teacher?","It ensures the knowledge he gives is not manufactured but received from the Supreme without change, so it is free of the four defects.","Quiz 1 2019-20, Mid-sem 2023-24"],
+["Teacher","What is the three-point check that maintains the integrity of spiritual knowledge?","Guru, sadhu and shastra: the teacher’s words must agree with previous saints and with scripture. The student can use it to check the teacher instead of following blindly.","Mid-sem 2023-24, 2024-25"],
+["Teacher","Your friend says it is enough to study the Gita alone, without a teacher. Give 3 arguments against this.","(1) Self-study is filtered through our own four defects; knowledge must descend through parampara (4.2, 4.34). (2) A living teacher can correct and chastise us and point out mistakes in understanding and application. (3) Qualities and love are acquired only by personal association. (4) Arjuna himself became a disciple before receiving the Gita (2.7).","Mid-sem 2024-25"],
+["Teacher","A guru has no teacher, claims realisation by meditation, gives ‘magical touches’, performs miracles, and his followers call him God. Comment.","Not genuine. (1) No parampara, so his realisation can’t be verified and may be speculation. (2) He does not teach scripture (fails guru-sadhu-shastra). (3) Miracles and magical touches are cheap tricks, not a qualification. (4) By staying silent when called God he accepts false worship; he can’t show the six opulences or the universal form.","Mid-sem 2023-24"],
+["Teacher","A ‘guru’ says he never read scripture so his teachings promote free thinking. Why is this wrong and self-contradictory?","Teachings must agree with scripture to be free of the four defects; without that they are only his opinions. It is self-contradictory because he rejects scripture to avoid bias yet expects followers to read and follow his own views. The Gita calls disregarding scripture demoniac (16.23).","Comprehensive 2018-19"],
+["Student","Analyse how the three principles of BG 4.34 counter the three obstacles to knowledge. What is the fourth principle?","Stubbornness is countered by submission (pranipata); ignorance by inquiry (pariprasna); whimsical speculation by service (seva). Fourth: honesty to the teacher, which is a good starting point even if the others are lacking.","Mid-sem 2019-20"],
+["Ch 1","What were the two fears in Dhritarashtra’s words in BG 1.1?","That the holy place (dharma-kshetra) might make his sons compromise or give up the fight, and that the pious Pandavas would gain the upper hand. His ‘my sons vs Pandu’s sons’ shows his partiality.","Mid-sem 2024-25"],
+["Ch 1","Why did Duryodhana and Arjuna come to Krishna before the war? What happened and why does it matter?","Both came to ask for help. Duryodhana sat at His head, Arjuna at His feet; Krishna saw Arjuna first and gave him first choice: Krishna’s army or Krishna alone, unarmed. Arjuna chose Krishna and Duryodhana happily took the army. Significance: a devotee prefers the Lord to material strength, and that decided the outcome.","Mid-sem 2024-25"],
+["Ch 1","Why did Bhishma blow his conch though Duryodhana was planning to go to him?","He understood Duryodhana’s anxiety and, out of affection, cheered him up first with a lion-like roar (1.12).","Mid-sem 2024-25"],
+["Ch 1","List four signs of victory on the Pandava side.","(1) Krishna Himself on their side as charioteer; (2) Hanuman on Arjuna’s flag; (3) the chariot given by Agni and drawn by white horses; (4) their conches shattered the hearts of Dhritarashtra’s sons (1.19).","Mid-sem 2024-25"],
+["Ch 1","How did Krishna rebut each of Arjuna’s five arguments?","Compassion: if Duryodhana rules, all suffer, so fighting is real compassion. Sin: killing the six kinds of aggressors brings no sin. Ingratitude / no happiness: his teachers would be happy only if he upheld dharma. Family traditions: Duryodhana’s victory would destroy values for generations. Indecision: one must do one’s prescribed duty.","Comprehensive 2018-19"],
+["Ch 1","Why did Krishna initially refrain from comforting Arjuna? What prompted Him to speak? Lesson?","As friends, any advice would be casual talk and not conclusive. When Arjuna surrendered as a disciple (2.7) and asked to be instructed, Krishna began. Lesson: we receive real guidance only when we approach submissively as students.","Mid-sem 2023-24, 2024-25"],
+["Ch 1","Who is a ‘kripana’ and why?","A miser: one who has the valuable human form and intelligence but doesn’t use them to solve life’s real problems (as Arjuna admits ‘karpanya’ in 2.7). The opposite is a brahmana, who uses life for the ultimate good (sreyas).","Mid-sem 2019-20, 2024-25"],
+["Ch 1","Arjuna asked whether to fight, but Krishna began with atma-anatma viveka. Why?","All five of Arjuna’s reasons came from the bodily conception (my relatives, my teachers). To remove the root misconception, Krishna starts with the difference between spirit and matter: unless one knows who one is, one can’t know one’s duty.","Mid-sem 2019-20, 2023-24"],
+["Soul","Composition of the soul, and the three aspects of consciousness.","Sat (eternal), cit (full of knowledge), ananda (blissful). Consciousness: thinking, feeling, willing.","Mid-sem 2023-24"],
+["Soul","Give a scientific everyday example that the soul can see and hear without the gross senses.","Dreams: with eyes and ears shut and the body still, we see, hear and feel vividly. The perceiver is not the physical sense organ.","Mid-sems 2023-25"],
+["Soul","What is the subtle body made of, with each element’s function?","Mind: thinking, feeling, willing (accepting and rejecting). Intelligence: discrimination and decision. False ego: identifying with the body (‘I am this body’).","Mid-sem 2023-24"],
+["Soul","Give two relatable examples showing that pain and pleasure come from identifying with the body.","(1) A scratch on your own car hurts you; the same scratch on a stranger’s car doesn’t. (2) In a video game you feel the avatar’s injury only while you identify with it; once you put the controller down it doesn’t matter.","Mid-sem 2023-24"],
+["Soul","Why is the soul given a material body, and why are there so many kinds of bodies?","The soul doesn’t need one, but to fulfil its desire to enjoy matter it needs material senses. Bodies differ because desires and karma differ: each gets the body (yantra) that fits its desires and actions, under the modes.","Mid-sems 2023-25"],
+["Soul","Can two souls merge to form a bigger soul? Justify.","No. Every soul is eternally individual (2.12) and an eternal fragmental part (15.7). Souls never merge, even at liberation.","Mid-sems 2023-25"],
+["Soul","The soul in a whale is bigger than in a virus because it controls a bigger body. Support or contradict.","Contradict. Every soul is the same tiny size (1/10,000th of a hair-tip). The Lord gives each a body-machine (yantra, 18.61) according to its karma and desire. A small driver can drive a big truck.","Mid-sem 2023-24"],
+["Soul","By studying our own nature, how can we see the soul is sat-cit-ananda?","Our default state is to want to live forever (sat), to keep seeking knowledge (cit) and to look for happiness (ananda); after temporary setbacks (sadness, confusion) we naturally gravitate back to this state.","Comprehensive 2018-19, Mid-sem 2019-20"],
+["Ishwara","How does Parashara Muni define God, and how does it protect us from impostors?","Bhagavan is one who has all six opulences (wealth, strength, fame, beauty, knowledge, renunciation) in full and at the same time. No impostor can show all six fully, so they are easily exposed. Saying ‘God can’t be defined’ is dangerous because then anyone can claim to be God.","Mid-sem 2023-24"],
+["Ishwara","Mention at least 3 scriptural evidences that Krishna is Bhagavan.","Vyasa writes ‘Sri Bhagavan uvaca’; Arjuna’s statement in 10.12–13 citing Narada, Asita, Devala and Vyasa; Srimad Bhagavatam (‘Krishna is Bhagavan Himself’); Brahma Samhita (spoken by Brahma, glorifying Govinda as the supreme controller); Krishna’s own words (7.7, 10.8); the acharyas’ acceptance; the universal form.","Mid-sems 2023-25"],
+["Ishwara","Why doesn’t God show Himself plainly in the material world though He is everywhere?","He respects our free will: we came here wanting to enjoy without Him, so He covers Himself with yoga-maya (7.25) and reveals Himself to those who sincerely want Him.","Mid-sems 2023-25"],
+["Ishwara","Why does Paramatma accompany the jiva? What does He do?","Out of love, as a friend who never abandons us. He is witness and permitter, gives remembrance, knowledge and forgetfulness (15.15), directs our wanderings on the body-machine according to karma (18.61), and waits for us to turn to Him.","Mid-sem 2024-25"],
+["Ishwara","As we wake up we forget our dreams. How is this explained (15.15)?","Forgetfulness comes from the Lord in the heart (15.15). It is a mercy: we aren’t burdened by dreams or by the pain and misdeeds of past lives.","Mid-sem 2023-24"],
+["Ishwara","Explain how to prove God’s existence scientifically with the example of a housefly.","The housefly’s flight control, compound eyes and miniature systems are more sophisticated than anything we can build. Design implies a designer; such intricate design can’t come from chance.","Mid-sem 2024-25"],
+["Avatar","God could send His associates to protect devotees and kill demons. Why does He descend personally? Give two reasons.","(1) To give pleasure to His devotees through His pastimes; they want to see and serve Him personally. (2) To re-establish the lost knowledge of dharma (4.7–8) and set the example.","Quiz 2 2018-19, Mid-sem 2024-25"],
+["Realisation","Which is higher, realising the impersonal or the personal feature of God? Where does the Gita clarify this?","The personal (Bhagavan) is higher. In Ch 12, Arjuna asks which is more perfect; Krishna says those fixed on His personal form with faith are the most perfect (12.2), and the impersonal path is troublesome (12.5).","Mid-sems 2023-25"],
+["Realisation","Mention at least five references showing jiva and God are always different and never merge.","2.12 (we always existed as individuals); 15.7 (eternal fragmental parts); 4.35 (all beings are ‘Mine’); 9.25 (those who worship Me live with Me); 18.65 (you will come to Me); 14.2 (attain My nature, not lose identity).","Comprehensive 2022-23"],
+["Demigods","Are demigods eternal? Why are they called ‘amar’?","No. They are jivas holding temporary posts. They are called ‘amar’ because their lifespans are enormous compared with ours; even Brahma dies after about 311 trillion years.","Mid-sem 2023-24"],
+["Demigods","Explain the life of Brahma and what happens at the end of his day and of his life.","1 day = 1000 catur-yugas (about 4.32 billion years), and the night is as long (8.17); he lives 100 such years. At nightfall the lower planets are dissolved (8.18–19). At the end of his life the whole universe is dissolved and enters the Lord.","Mid-sem 2024-25"],
+["Demigods","‘All paths lead to the same goal.’ Justify or refute based on the Gita.","Refute. 9.25: worshippers of demigods go to the demigods, of ancestors to the ancestors, of ghosts to ghosts, and of Krishna to Krishna. 7.20: demigod worship comes from material desire. Their results are temporary (7.23, 9.21).","Mid-sems 2023-25"],
+["Karma","How is karma defined in the Gita? Why are sakarma and vikarma compared to dry and wet stool?","8.3: action that develops material bodies. Both pious and sinful action are ‘stool’: one is less messy but both are impure and bind you to rebirth. Only akarma (work for Krishna) is clean.","Mid-sem 2023-24"],
+["Karma","What are prarabdha and aprarabdha? Do sakarma and vikarma cancel? How is stored karma burnt?","Prarabdha: reactions fructifying now; aprarabdha: stored reactions not yet fructifying. They don’t cancel; both must be experienced. Stored karma is burnt by the fire of knowledge and devotional service (akarma).","Mid-sem 2023-24, 2021-22"],
+["Karma","The laws of karma seem stringent but show God treating everyone equally. How?","Without them ‘might is right’ and the strong would exploit the weak unchecked. Karma gives everyone exactly what their actions earn, with lessons that gradually turn them back to God, because God loves all equally.","Quiz 2 2018-19, Mid-sem 2023-24"],
+["Karma","Who was given capital punishment in the Vedic system, and why was it good for both criminal and society?","A murderer. The criminal is freed from the reaction of that sin and doesn’t carry it into the next life; society is protected and others are deterred.","Mid-sem 2023-24, 2024-25"],
+["Karma","What 4 conditions must be met for work to qualify as karma yoga / worship?","(1) It is one’s prescribed duty; (2) it is done for the satisfaction of the Supreme (3.9); (3) without attachment to results (2.47); (4) with knowledge of the self and God, under the guidance of scripture and guru.","Comprehensive 2022-23"],
+["Karma","How can one understand the non-doership principle scientifically and logically?","Five factors cause every action: body, doer, senses, endeavour and the Supersoul (18.14). We can’t control digestion, heartbeat or the outcome alone; the modes act and the false ego claims credit (3.27).","Comprehensive 2022-23"],
+["Modes","What are the main symptoms of goodness, passion and ignorance?","Goodness: illumination, knowledge, happiness, freedom from sinful reactions. Passion: unlimited desires, longing, intense fruitive activity. Ignorance: delusion, madness, laziness, sleep.","Comprehensive 2021-22"],
+["Modes","What destination does one reach after spending most of life in goodness, passion and ignorance?","Goodness: higher planets of the sages. Passion: among those attached to fruitive work on earth. Ignorance: the animal kingdom or lower, hellish planets (14.14–15, 14.18).","Comprehensive 2021-22, 2023-24"],
+["Modes","Both the person in goodness and the person in ignorance are convinced about the Vedas’ teachings. What’s the difference?","The person in goodness is convinced by real understanding of the knowledge. The person in ignorance is convinced out of blind, obstinate fanaticism without understanding.","Comprehensive 2021-22"],
+["Modes","What are the two prominent ways to cultivate a mode, and the most important practice for goodness?","Association and food. Regulation in eating, sleeping, recreation and work (6.17), together with hearing from authorised sources, is the key to goodness.","Comprehensive 2021-23"],
+["Modes","Explain the five horses and chariot analogy.","Chariot = body, horses = senses, reins = mind, driver = intelligence, passenger = soul. When intelligence (guided by knowledge) controls the mind, the senses are steered properly; otherwise they drag the soul wherever they like.","Comprehensive 2022-23"],
+["Modes","How are the three modes and karma related?","The mode we are in pushes us to act in certain ways; those actions produce karma; karma and the mode at death decide the next body, again in some mode. Each feeds the other.","Comprehensive 2022-23"],
+["Demoniac","What are the three gates to hell?","Lust, anger and greed (16.21).","Comprehensive 2022-23"],
+["Demoniac","What is the first demoniac quality in 16.4, and why is it first?","Pride (dambha). It comes first because it is the root: a proud person rejects all authority, scripture and correction, so the other demoniac qualities follow.","Comprehensive 2022-23"],
+["Demoniac","What is the inner intent of 16.5 (‘Don’t worry, you are born with divine qualities’)?","Arjuna was afraid that fighting might be demoniac. Krishna reassures him that acting on duty under His guidance is divine. A sincere seeker who worries about demoniac qualities is already on the divine side.","Comprehensive 2022-23"],
+["Varna","What is the actual basis of varna? How is it scientific, and how has it been distorted?","Guna (quality) and karma (work) (4.13), not birth. It is scientific because every society naturally has thinkers, administrators, producers and workers, like the parts of one body. It has been distorted into birth-based caste, which puts people in the wrong roles and harms society.","Comprehensive 2021-23"],
+["Universal form","Why did Arjuna ask to see the universal form? What was his response?","To see how Krishna pervades the cosmos, and so that no impostor could later claim to be God without showing it. Response: wonder (hair standing on end, folded hands, prayers), then fear, asking forgiveness for having treated Krishna casually, and asking to see His four-armed and then two-armed form.","Comprehensive 2022-23"],
+["Universal form","Was Arjuna the only one to see the universal form? Justify from the Gita.","No. Sanjaya, by Vyasa’s mercy, also saw it: in 18.77 he says that as he remembers the wonderful form of Krishna he is struck with wonder again and again.","Comprehensive 2022-23"],
+["Yoga","Why can’t one jump to jnana yoga without karma yoga?","The heart must first be purified through selfless, dutiful action. Giving up work too early leaves the mind impure and leads to idleness or hypocrisy (3.8: one can’t even maintain the body without work).","Comprehensive 2021-22"],
+["Yoga","Difference between a karmi, a karma-kandi and a karma yogi. Why isn’t karma kanda on the yoga ladder?","Karmi: works for his own sense pleasure. Karma-kandi: performs Vedic rituals for material results such as heaven. Karma yogi: offers the results to God. Karma kanda aims at material results, not at linking with God, so it isn’t yoga.","Comprehensive 2021-23"],
+["Yoga","List the 8 limbs of ashtanga yoga. Why is it impractical today?","Yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi. It needs a secluded place, strict celibacy, sitting still for long periods and full control of the mind, which is nearly impossible in Kali yuga. Even Arjuna said it was too difficult (6.33–34).","Comprehensive 2021-22"],
+["Yoga","What happens if one dies before perfecting yoga?","Nothing is lost: one is born in a pious or wealthy family or a family of wise transcendentalists and resumes from where one left off.","Comprehensive 2021-22"],
+["Yoga","What are the three most important limbs of bhakti, and how are they related?","Hearing, chanting / glorifying and remembering. Hearing is the foundation: what you hear, you glorify, and what you glorify, you remember.","Comprehensive 2022-24"],
+["Death","What decides the next body at death? What daily experience is similar?","8.6: whatever state one remembers when leaving the body. Daily parallel: what we dwell on during the day appears in our dreams at night.","Comprehensive 2022-24"],
+["Death","Why is Bharata Maharaja used to establish the 8.6 principle?","He was an advanced king and renunciant, yet his attachment to a deer at death made him a deer. If even such a great soul is affected, ordinary people must be far more careful about where their minds are.","Comprehensive 2022-23"],
+["Ch 18","What are the two conclusive verses Krishna speaks in Ch 18?","18.65: always think of Me, become My devotee, worship Me, offer homage, and you will come to Me. 18.66: abandon all varieties of religion and surrender to Me; I will free you from all sinful reactions; do not fear.","Comprehensive 2022-23"],
+["Ch 18","What was Arjuna’s response when Krishna asked if he had understood? Why ‘Achyuta’?","18.73: my illusion is gone, I have regained my memory by Your mercy (prasada), I am firm and free from doubt and will act on Your instructions. ‘Achyuta’ = infallible: Arjuna had fallen into illusion, but Krishna never falls.","Comprehensive 2022-23"],
+["Ch 18","What is the last verse of the Gita, who speaks it to whom, and why?","18.78: where Krishna and Arjuna are, there will be opulence, victory, power and morality. Sanjaya speaks it to Dhritarashtra, telling him not to hope for his sons’ victory.","Comprehensive 2022-23"],
+["Analogies","Explain the city and jail analogy.","City = spiritual world; jail = material world; breaking the law = desiring to enjoy independently of God; prisoner = conditioned soul. Lesson: this world is a correctional facility, and the goal is to return home to God.","Mid-sem 2023-24"],
+["Analogies","Explain the ‘milking the cow’ analogy.","Cow = the Upanishads, calf = Arjuna, milkman = Krishna, milk = the Gita, those who drink it = the intelligent. Lesson: the Gita is the essence of all Vedic knowledge.","Mid-sem 2023-24"],
+["Analogies","Explain ‘watering the root’, ‘milk touched by a serpent’ and ‘drowning man’.","Root: serving God nourishes every being, as watering the root nourishes the whole tree. Serpent: the Gita from an unqualified speaker becomes poison. Drowning man: one who hasn’t mastered the science can’t save others and may drag them down.","Comprehensive 2018-19"]
+];
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("sarathi-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sarathi-"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1800)};
+const chOf=r=>+r.split(".")[0];
+const findV=r=>V.find(v=>v.r===r)||V.find(v=>{const [a,b]=v.r.split("–");if(!b)return false;if(chOf(r)!==chOf(a))return false;const n=+r.split(".")[1];return n>=+a.split(".")[1]&&n<=+b.split(".")[1]});
+const vbtn=r=>`<button class="vref" data-v="${r}">${r}</button>`;
+const linkRefs=s=>s.replace(/\b(\d{1,2}\.\d{1,2})(?:–(\d{1,2}))?\b/g,(m,a)=>findV(a)?`<button class="vref" data-v="${a}">${m}</button>`:m);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+let ldone=store.get("ldone",{}),stars=store.get("stars",{}),marks=store.get("marks",{});
+
+/* home: journey */
+const EX=new Date("2026-12-05T09:00:00+05:30");
+const PLAN=[["2026-11-28","Open-book quiz day","Keep Verses and Concepts open beside your book","notes"],["2026-11-29","Karma + modes of nature","Ch 3, 4, 14, 17, 18","notes"],["2026-11-30","Demoniac, varna, universal form","Ch 10, 11, 16, 18","notes"],["2026-12-01","Yoga, death, Ch 18","Ch 2, 6, 8, 12, 18","notes"],["2026-12-02","Pramanas, teacher, Ch 1","Lectures 1–12","lectures"],["2026-12-03","Soul, Ishwara, demigods","Lectures 13–21","lectures"],["2026-12-04","Past papers + cram sheet","Then flip verse flashcards","practice"],["2026-12-05","Comprehensive","Forenoon · closed book · 3 hr","cram"]];
+function journey(){const now=new Date();const ist=new Date(now.getTime()+330*6e4);const today=ist.toISOString().slice(0,10);
+const days=Math.max(0,Math.ceil((new Date("2026-12-05T00:00:00+05:30")-now)/864e5));
+$("#days").innerHTML=days>0?`<b>${days}</b><span>day${days===1?"":"s"} to the Comprehensive</span><small>Sat 5 Dec · FN · closed book · 3 hr · 45%</small>`:now<EX.getTime()+3*36e5?`<b>Today</b><span>Comprehensive, forenoon</span><small>All the best!</small>`:`<b>Done</b><span>The Comprehensive is over</span><small>Hari bol!</small>`;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+$("#road").innerHTML=PLAN.map(([d,f,sub,href],i)=>{const dt=new Date(d+"T12:00:00+05:30");const cls=d<today?"past":d===today?"now":"";const ex=i===PLAN.length-1?" exam":"";
+return`<a class="stop ${cls}${ex}" href="#${href}" title="${sub}"><span class="dot">${cls==="past"?"✓":dt.getUTCDate()}</span><span class="d">${WD[dt.getUTCDay()]} ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]}</span><span class="f">${f}</span>${cls==="now"?`<span class="here">you are here</span>`:""}</a>`}).join("")}
+journey();setInterval(journey,6e4);
+
+/* home: contents, five, stats */
+$("#toc").innerHTML=CH.map((c,i)=>{const n=V.filter(v=>chOf(v.r)===i+1).length;return`<li><button data-ch="${i+1}"><span class="cn">${i+1}</span><span class="ct">${c}<span class="cs">${CHSUM[i]}</span></span><span class="cv">${n} verse${n===1?"":"s"}</span></button></li>`}).join("");
+$("#toc").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;$("#vch").value=b.dataset.ch;$("#vq").value="";$("#vtp").value="";location.hash="verses";renderV()});
+$("#five").innerHTML=[["Ishvara","God, the Supreme controller"],["Jiva","The living entity, eternal part of God"],["Prakriti","Material nature and its 3 modes"],["Kala","Time, which ends all things"],["Karma","Action and its reactions"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+function renderStats(){const lt=L.filter(l=>l[0]!=="—").length,ld=Object.values(ldone).filter(Boolean).length,pg=Object.values(marks).filter(v=>v==="y").length,b=Object.values(store.get("best",{})),bq=b.length?Math.max(...b):0;
+$("#stats").innerHTML=[[ld+"/"+lt,"lectures revised"],[pg+"/"+S.length,"past Qs mastered"],[bq+"%","best quiz"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}
+renderStats();
+$$(".go[data-tab]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>ptab(a.dataset.tab),0)));
+$(".go[data-flash]").addEventListener("click",()=>setTimeout(()=>{if($("#flashwrap").hidden)$("#vflash").click()},0));
+
+/* lectures */
+const renderL=()=>{$("#leclist").innerHTML=L.map(([n,t,vs,d],li)=>{const refs=[...new Set(vs.map(r=>findV(r)?findV(r).r:r))];
+if(n==="—")return`<div class="lec mid"><div class="n">MS</div><div><h3>${t}</h3><p>${d}</p></div></div>`;
+return`<div class="lec${ldone[li]?" isdone":""}"><div class="n">${n}</div><div><h3>${t}</h3>${refs.length?`<div class="refs">${refs.map(r=>findV(r)?vbtn(r):`<span class="tag">${r}</span>`).join("")}</div>`:""}<p>${d}</p></div><label class="ldone"><input type="checkbox" data-li="${li}"${ldone[li]?" checked":""}> Revised</label></div>`}).join("")};renderL();
+$("#leclist").addEventListener("change",e=>{const c=e.target.closest("[data-li]");if(!c)return;ldone[c.dataset.li]=c.checked;store.set("ldone",ldone);c.closest(".lec").classList.toggle("isdone",c.checked);renderStats()});
+
+/* verses */
+$("#vch").innerHTML=`<option value="">All chapters</option>`+CH.map((c,i)=>`<option value="${i+1}">Ch ${i+1}: ${c}</option>`).join("");
+$("#vtp").innerHTML=`<option value="">All topics</option><option value="s">★ My starred verses</option><option value="p">Asked in past papers</option>`+Object.entries(TOP).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+let VF=V;
+function renderV(){const q=$("#vq").value.trim().toLowerCase(),ch=$("#vch").value,tp=$("#vtp").value;
+VF=V.filter(v=>(!ch||chOf(v.r)==ch)&&(!tp||(tp==="s"?stars[v.r]:tp==="p"?v.p:v.t.split(" ").includes(tp)))&&(!q||(v.r+" "+v.m+" "+(v.x||"")+" "+v.t).toLowerCase().includes(q)||(/^\d+\.\d+$/.test(q)&&findV(q)===v)));
+const hl=s=>q&&!/^\d/.test(q)?s.replace(new RegExp("("+esc(q)+")","gi"),"<mark>$1</mark>"):s;
+$("#vcount").textContent=VF.length===V.length?V.length+" verses":VF.length+" of "+V.length+" verses";
+let last=0;
+$("#vlist").innerHTML=VF.length?VF.map(v=>{const c=chOf(v.r);const head=c!==last?`<div class="chhead"><b>${c}</b><span>${CH[c-1]}</span></div>`:"";last=c;
+return head+`<article class="verse"><div class="vtop"><span class="vno">BG ${v.r}</span>${v.t.split(" ").map(t=>`<span class="tag">${TOP[t]||t}</span>`).join("")}${v.p?`<span class="tag pp">asked in papers</span>`:""}<button class="star" data-star="${v.r}" aria-pressed="${!!stars[v.r]}" aria-label="Star BG ${v.r}" title="Star this verse">${stars[v.r]?"★":"☆"}</button></div><p>${hl(v.m)}</p>${v.x?`<div class="expl">${hl(v.x)}</div>`:""}</article>`}).join(""):`<p class="mute">No verse matches. Try a number like 2.13, or a word like “soul”.</p>`;
+if(!$("#flashwrap").hidden){FD=[];fi=0;flip=false;showF()}}
+["input","change"].forEach(ev=>["#vq","#vch","#vtp"].forEach(id=>$(id).addEventListener(ev,renderV)));
+$("#vlist").addEventListener("click",e=>{const b=e.target.closest("[data-star]");if(!b)return;const r=b.dataset.star;if(stars[r])delete stars[r];else stars[r]=1;store.set("stars",stars);b.textContent=stars[r]?"★":"☆";b.setAttribute("aria-pressed",!!stars[r]);toast(stars[r]?"Starred. Find it under “My starred verses”.":"Star removed")});
+let fi=0,flip=false,dir=0,FD=[];
+function showF(){if(!FD.length)FD=[...VF];if(!FD.length){$("#flash").innerHTML="No verses in this filter.";$("#fpos").textContent="";return}fi=(fi+FD.length)%FD.length;const v=FD[fi];
+const front=dir?`<div><div class="ans">${v.m}</div><div class="small mute" style="margin-top:12px">Which verse is this? Tap to flip.</div></div>`:`<div><div class="big">BG ${v.r}</div><div class="small mute">What does it say? Tap to flip.</div></div>`;
+const back=`<div><div class="big" style="font-size:32px">BG ${v.r}</div><div class="ans">${v.m}</div>${v.x?`<div class="small mute" style="margin-top:10px;max-width:40em">${v.x}</div>`:""}</div>`;
+$("#flash").innerHTML=flip?back:front;$("#fpos").textContent=(fi+1)+" / "+FD.length}
+$("#vflash").onclick=()=>{const w=$("#flashwrap");w.hidden=!w.hidden;$("#vflash").textContent=w.hidden?"Flashcards":"Hide flashcards";FD=[];fi=0;flip=false;if(!w.hidden)showF()};
+$("#flash").onclick=$("#fflip").onclick=()=>{flip=!flip;showF()};
+$("#fnext").onclick=()=>{fi++;flip=false;showF()};$("#fprev").onclick=()=>{fi--;flip=false;showF()};
+$("#fdir").onclick=()=>{dir=1-dir;$("#fdir").textContent=dir?"Show number first":"Show meaning first";flip=false;showF()};
+$("#fshuf").onclick=()=>{FD=shuffle(VF);fi=0;flip=false;showF();toast("Shuffled")};
+document.addEventListener("keydown",e=>{if($("#flashwrap").hidden||!$("#verses").classList.contains("on")||e.target.matches("input,select"))return;if(e.key==="ArrowRight")$("#fnext").click();if(e.key==="ArrowLeft")$("#fprev").click()});
+
+/* verse popup */
+document.addEventListener("click",e=>{const b=e.target.closest(".vref");if(!b)return;const v=findV(b.dataset.v);if(!v)return;$("#vmt").textContent="BG "+v.r;$("#vmb").textContent=v.m;$("#vmx").textContent=v.x||"";$("#vmodal").classList.add("on");$("#vmc").focus()});
+$("#vmc").onclick=()=>$("#vmodal").classList.remove("on");$("#vmodal").addEventListener("click",e=>{if(e.target.id==="vmodal")$("#vmodal").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#vmodal").classList.remove("on")});
+
+/* concepts */
+$("#notelist").innerHTML=N.map(([h,pts],i)=>`<details${i<1?" open":""}><summary>${h}</summary><ul>${pts.map(p=>`<li>${linkRefs(p)}</li>`).join("")}</ul></details>`).join("");
+$("#openall").onclick=()=>$$("#notelist details").forEach(d=>d.open=true);$("#closeall").onclick=()=>$$("#notelist details").forEach(d=>d.open=false);
+
+/* practice tabs */
+function ptab(t){$$(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pt===t));$("#pt-quiz").hidden=t!=="quiz";$("#pt-papers").hidden=t!=="papers"}
+$(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(b)ptab(b.dataset.pt)});
+
+/* quiz */
+$("#qtopic").innerHTML=Object.entries(QT).map(([k,v])=>`<option value="${k}">${v}${k==="all"?"":" ("+Q.filter(q=>q[0]===k).length+")"}</option>`).join("");
+const showBest=()=>{const b=store.get("best",{});const k=Object.keys(b);$("#qbest").textContent=k.length?"Your best: "+k.map(t=>QT[t]+" "+b[t]+"%").join(" · "):""};showBest();
+let QS=[],qi=0,score=0,wrong=[],qtop="all",answered=false;
+$("#qstart").onclick=()=>startQuiz(null);
+function startQuiz(set){qtop=$("#qtopic").value;const pool=set||Q.filter(q=>qtop==="all"||q[0]===qtop);QS=shuffle(pool).slice(0,+$("#qlen").value||20).map(q=>({q:q[1],o:shuffle(q[2].map((t,i)=>({t,ok:i===q[3]}))),e:q[4],tp:q[0]}));qi=0;score=0;wrong=[];$("#qsetup").hidden=true;$("#qrun").hidden=false;showQ()}
+function showQ(){const r=$("#qrun");answered=false;
+if(qi>=QS.length){const pc=Math.round(score/QS.length*100);const b=store.get("best",{});if(!b[qtop]||pc>b[qtop]){b[qtop]=pc;store.set("best",b)}renderStats();
+r.innerHTML=`<h3>You scored ${score} / ${QS.length} (${pc}%)</h3><div class="meter"><i style="width:${pc}%"></i></div><p class="mute">${pc>=80?"Excellent. You’re exam-ready on this set.":pc>=60?"Good. Review the ones you missed below.":"Worth another round. Read the matching Concepts section first."}</p><div class="tools">${wrong.length?`<button class="btn p" id="qretry">Retry the ${wrong.length} I missed</button>`:""}<button class="btn" id="qnew">New quiz</button></div>${wrong.length?`<h3 style="margin-top:20px">Review</h3>`+wrong.map(w=>`<div class="sa"><div class="q">${w.q}</div><div class="expl">Answer: <b>${w.o.find(o=>o.ok).t}</b>. ${linkRefs(w.e)}</div></div>`).join(""):""}`;
+$("#qnew").onclick=()=>{$("#qsetup").hidden=false;r.hidden=true;showBest()};if($("#qretry"))$("#qretry").onclick=()=>{const ws=wrong.map(w=>[w.tp,w.q,w.o.map(o=>o.t),w.o.findIndex(o=>o.ok),w.e]);$("#qlen").value="999";startQuiz(ws)};return}
+const q=QS[qi];r.innerHTML=`<div class="small mute">Question ${qi+1} of ${QS.length} · ${QT[q.tp]} · Score ${score}</div><div class="meter"><i style="width:${qi/QS.length*100}%"></i></div><p class="qq">${q.q}</p>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.t}</button>`).join("")}<div id="qfb"></div>`;
+r.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const o=q.o[+b.dataset.i];r.querySelectorAll(".opt").forEach((x,i)=>{if(q.o[i].ok)x.classList.add("ok")});if(o.ok)score++;else{b.classList.add("no");wrong.push(q)}
+$("#qfb").innerHTML=`<div class="expl"><b>${o.ok?"Correct.":"Not quite."}</b> ${linkRefs(q.e)}</div><div class="tools" style="margin-top:14px"><button class="btn p" id="qnext">${qi+1<QS.length?"Next question →":"See my score"}</button></div>`;$("#qnext").onclick=()=>{qi++;showQ()};$("#qnext").focus()})}
+document.addEventListener("keydown",e=>{if(!$("#practice").classList.contains("on")||$("#qrun").hidden||$("#pt-quiz").hidden)return;const i="ABCD".indexOf(e.key.toUpperCase());if(i>=0&&!answered){const b=$$("#qrun .opt")[i];if(b)b.click()}});
+
+/* past-paper questions */
+const PT=[...new Set(S.map(s=>s[0]))];
+$("#ptopic").innerHTML=`<option value="">All topics (${S.length})</option>`+PT.map(t=>`<option>${t}</option>`).join("");
+function renderP(){const t=$("#ptopic").value,f=$("#pfilter").value;const list=S.map((s,i)=>({s,i})).filter(({s,i})=>(!t||s[0]===t)&&(f==="all"||marks[i]!=="y"));
+$("#pstat").textContent=`Got it: ${Object.values(marks).filter(v=>v==="y").length} / ${S.length}`;
+$("#plist").innerHTML=list.length?list.map(({s,i})=>`<div class="sa${marks[i]==="y"?" got":""}" data-i="${i}"><div class="src">${s[0]} · ${s[3]}</div><div class="q">${s[1]}</div><div class="model expl">${linkRefs(s[2])}</div><div class="row"><button class="btn" data-a="show">Show answer</button><button class="btn" data-a="y">Got it</button><button class="btn" data-a="n">Review again</button></div></div>`).join(""):`<p class="mute">Nothing left in this filter. Every question here is marked “Got it”.</p>`}
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const c=b.closest(".sa"),i=c.dataset.i;if(b.dataset.a==="show"){c.classList.toggle("open");b.textContent=c.classList.contains("open")?"Hide answer":"Show answer";return}marks[i]=b.dataset.a;store.set("marks",marks);renderStats();toast(b.dataset.a==="y"?"Marked: got it":"Marked: review again");renderP()});
+$("#ptopic").onchange=$("#pfilter").onchange=renderP;$("#preset").onclick=()=>{marks={};store.set("marks",marks);renderP();renderStats();toast("Marks reset")};renderP();
+
+/* cram */
+const C=[
+["Numbers to remember",`<ul><li>700 verses, 18 chapters, from the Bhishma Parva</li><li>5 topics: Ishvara, jiva, prakriti, kala, karma</li><li>4 defects · 3 pramanas · 4 sampradayas</li><li>4 common to animals · 4 limbs of dharma · 4 problems · 3 kleshas</li><li>6 opulences of Bhagavan · 6 kinds of aggressor</li><li>5 reasons of Arjuna · 3 + 1 qualities of a student</li><li>Soul = 1/10,000th of a hair-tip · 8 material elements (7.4)</li><li>Brahma: 1 day = 1000 catur-yugas ≈ 4.32 billion years; life ≈ 311 trillion years · 1 manvantara ≈ 71 catur-yugas</li><li>3 modes · 3 gates to hell · 26 divine qualities · 5 factors of action · 4 varnas + 4 ashramas · 8 limbs of ashtanga · 3 key limbs of bhakti</li></ul>`],
+["Most-asked verses (write these numbers!)",`<p>${["2.7","2.12","2.13","2.22","3.8","3.27","4.1","4.7","4.8","4.13","4.17","4.34","6.17","7.7","7.25","7.27","8.3","8.6","8.17","9.25","10.8","10.12–10.13","11.32","12.2","14.27","15.7","15.15","16.21","16.23","18.61","18.65","18.66","18.73","18.77","18.78"].map(vbtn).join(" · ")}</p>`],
+["The four defects",`<ol><li>Bhrama: making mistakes</li><li>Pramada: being in illusion</li><li>Vipralipsa: tendency to cheat</li><li>Karanapatava: imperfect senses</li></ol>`],
+["Arjuna’s 5 reasons → Krishna’s rebuttal",`<ol><li>Compassion → real compassion is stopping Duryodhana</li><li>Fear of sin → no sin in killing the 6 aggressors</li><li>No happiness / ingratitude → teachers are pleased by dharma</li><li>Family traditions → Duryodhana’s rule would destroy them</li><li>Indecision → do your prescribed duty</li></ol>`],
+["Soul in one box",`<ul><li>Sat-cit-ananda · thinking, feeling, willing</li><li>In the heart · 1/10,000th of a hair-tip · symptom: consciousness</li><li>Gross: earth < water < fire < air < ether</li><li>Subtle: mind, intelligence, false ego</li><li>Logics: 2.13 (ages), 2.22 (clothes) · proof: dreams</li><li>Comes by iccha + dvesha (7.27) · never merges (2.12) · part and parcel (15.7)</li></ul>`],
+["Karma in one box",`<ul><li>8.3 definition · 4.17 three kinds</li><li>Sakarma = punya (binds) · Vikarma = papa · Akarma = for Krishna (frees)</li><li>Prarabdha (now) · Aprarabdha (stored) · Kuta · Bija (seed)</li><li>Don’t cancel · burnt by knowledge and bhakti</li><li>Karma yoga: duty + for Krishna + no attachment + knowledge</li><li>5 factors (18.14): body, doer, senses, endeavour, Supersoul</li></ul>`],
+["Modes: the comparison table",`<div class="scroll"><table class="stack"><thead><tr><th></th><th>Goodness</th><th>Passion</th><th>Ignorance</th></tr></thead><tbody>
+<tr><td>Symptom</td><td>Gates lit by knowledge</td><td>Attachment, fruitive work, hankering</td><td>Darkness, inertia, madness</td></tr>
+<tr><td>Binds by</td><td>Happiness & knowledge</td><td>Fruitive action</td><td>Madness, laziness, sleep</td></tr>
+<tr><td>Death →</td><td>Higher planets of sages</td><td>Among fruitive workers</td><td>Animal kingdom / hellish</td></tr>
+<tr><td>Food</td><td>Juicy, wholesome; increases life</td><td>Too bitter, sour, salty, hot</td><td>Stale (>3 hrs), putrid, leftovers</td></tr>
+<tr><td>Sacrifice</td><td>By scripture, as duty, no reward</td><td>For benefit or pride</td><td>No scripture, prasadam, mantras or faith</td></tr>
+<tr><td>Austerity</td><td>With faith, for the Supreme</td><td>For respect and honour; unstable</td><td>Self-torture, or to harm others</td></tr>
+<tr><td>Charity</td><td>Duty, right time, place & person</td><td>Expecting return, grudging</td><td>Wrong place, time, person; disrespect</td></tr>
+<tr><td>Happiness</td><td>Poison first, nectar at end</td><td>Nectar first, poison at end</td><td>Delusion from start to end</td></tr>
+<tr><td>Renunciation</td><td>Duty because it ought to be done</td><td>Gives up duty fearing discomfort</td><td>Gives up duty out of illusion</td></tr>
+</tbody></table></div><p class="small mute">Austerity of body (17.14): worship of Lord, brahmanas, guru, parents; cleanliness, simplicity, celibacy, non-violence. Speech (17.15): truthful, pleasing, beneficial, not agitating; recite scripture. Mind (17.16): satisfaction, simplicity, gravity, self-control, purity.</p>`],
+["Ch 16 rapid-fire",`<ul><li>First divine quality: fearlessness · first demoniac: pride</li><li>Demons’ view: world unreal, no God, born of lust</li><li>Prime necessity (for them): sense gratification</li><li>Sacrifice: for show, in name only</li><li>Self-image: lord and enjoyer · Attitude to God: envy</li><li>3 gates to hell: lust, anger, greed</li><li>Know duty: from scripture (16.24)</li></ul>`],
+["God in one box",`<ul><li>Bhagavan: wealth, strength, fame, beauty, knowledge, renunciation</li><li>Brahman → Paramatma → Bhagavan (mountain; sun)</li><li>Avatar: 4.6–9 · personally for devotees + lost knowledge</li><li>Not visible: yoga-maya (7.25), free will</li><li>Paramatma: witness, permitter, remembrance & forgetfulness, yantra</li></ul>`],
+["Yoga ladder",`<ol><li>Karma yoga (Ch 3)</li><li>Jnana yoga (Ch 4: opens with parampara)</li><li>Dhyana / ashtanga yoga (Ch 6): yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi</li><li>Bhakti yoga (Ch 12; 6.47 highest): hearing, chanting, remembering</li></ol><p class="small mute">Karma kanda: not on the ladder. Arjuna on ashtanga: too hard (6.33–34).</p>`],
+["Chapter 18 finish",`<ul><li>18.63: deliberate and choose · 18.65 + 18.66: conclusive verses</li><li>18.67: don’t teach the envious and non-devoted</li><li>18.72 → 18.73: illusion gone, Achyuta, prasada</li><li>18.77: Sanjaya remembers the universal form</li><li>18.78: Sanjaya → Dhritarashtra: victory where Krishna and Arjuna are</li><li>Hearers: Arjuna changed, Sanjaya ecstatic, Dhritarashtra unmoved</li></ul>`],
+["Personal-reflection questions (prepare 3–5 points)",`<ul><li>3–5 ways the course made you <b>humble</b>: e.g. learning that our senses are imperfect; that we aren’t the doer (five factors); that we’re a tiny part, not the controller; that everything rests on Krishna; respect for every living being (equal vision, 5.18); gratitude to teachers.</li><li>A verse that gave you hope: e.g. 18.66, 9.22, 4.9, 6.40.</li><li>How God loves us: knowledge given (Gita), avatars, the guru, the human form, forgetfulness, karma as correction, the Paramatma as friend.</li></ul><p class="small mute">These are suggestions: write your own genuine points, and keep each one distinct.</p>`]
+];
+
+$("#cramlist").innerHTML=C.map(([h,b])=>`<div class="box"><h3>${h}</h3>${b}</div>`).join("");
+
+/* router */
+const PAGES=["home","lectures","verses","notes","practice","cram"];
+function route(){let h=location.hash.slice(1);if(h==="quiz"){ptab("quiz");h="practice"}const p=PAGES.includes(h)?h:"home";$$(".page").forEach(s=>s.classList.toggle("on",s.id===p));$$("nav a.t").forEach(a=>{if(a.getAttribute("href")==="#"+p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(p==="verses")renderV();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
